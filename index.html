@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6f4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shopping">
+<title>Shopping list</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --ink: #1d2320; --muted: #6b726e; --line: #e4e2dc;
+    --accent: #1f6f4a; --accent-ink: #ffffff; --offer: #b3261e; --offer-bg: #fdecea; --ok: #2e7d32;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121614; --card: #1b201d; --ink: #e9ece9; --muted: #9aa39e; --line: #2c332f;
+            --accent: #4cb37f; --accent-ink: #0d140f; --offer: #ff8a80; --offer-bg: #3a1f1d; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: max(12px, env(safe-area-inset-top)) 14px 96px; }
+  header { display: flex; align-items: center; gap: 10px; margin: 4px 0 14px; }
+  header h1 { font-size: 22px; margin: 0; flex: 1; }
+  .status { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #aaa; display: inline-block; }
+  .dot.live { background: var(--ok); } .dot.busy { background: #e0a100; } .dot.err { background: var(--offer); }
+  button { font: inherit; cursor: pointer; border: 0; border-radius: 10px; }
+  .iconbtn { background: transparent; color: var(--muted); font-size: 20px; padding: 6px 8px; }
+  form.add { display: flex; gap: 8px; margin-bottom: 14px; position: sticky; top: 0; z-index: 2;
+    background: var(--bg); padding: 6px 0; }
+  input[type=text] { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; padding: 11px 12px; min-width: 0; }
+  form.add .what { flex: 1; } form.add .qty { width: 84px; }
+  .primary { background: var(--accent); color: var(--accent-ink); padding: 11px 16px; font-weight: 600; }
+  .secondary { background: var(--card); color: var(--ink); border: 1px solid var(--line); padding: 10px 14px; }
+  .list { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; overflow: hidden; }
+  .list li { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-top: 1px solid var(--line); }
+  .list li:first-child { border-top: 0; }
+  .tick { width: 28px; height: 28px; flex: none; border-radius: 50%; border: 2px solid var(--line);
+    background: transparent; color: var(--accent-ink); font-size: 15px; line-height: 1; padding: 0; }
+  .done .tick { background: var(--accent); border-color: var(--accent); }
+  .body { flex: 1; min-width: 0; }
+  .text { word-wrap: break-word; }
+  .done .text { text-decoration: line-through; color: var(--muted); }
+  .qtytag { color: var(--muted); margin-left: 6px; white-space: nowrap; }
+  .meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .note { display: inline-block; background: var(--bg); border: 1px solid var(--line); border-radius: 999px;
+    padding: 0 8px; margin-right: 6px; }
+  .offer { display: inline-block; margin-top: 4px; font-size: 12.5px; color: var(--offer); background: var(--offer-bg);
+    border-radius: 6px; padding: 1px 7px; }
+  .del { background: transparent; color: var(--muted); font-size: 20px; padding: 4px 6px; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 22px 4px 8px;
+    display: flex; align-items: center; gap: 8px; }
+  h2 .spacer { flex: 1; }
+  h2 button { text-transform: none; letter-spacing: 0; font-size: 13px; padding: 5px 10px; }
+  .empty { color: var(--muted); text-align: center; padding: 26px 10px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+  .panel h3 { margin: 0 0 8px; font-size: 17px; }
+  .panel p { margin: 6px 0 12px; color: var(--muted); font-size: 14.5px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .row input { flex: 1; }
+  .error { color: var(--offer); font-size: 13.5px; margin: -6px 2px 12px; }
+  .toast { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+    background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 12px; display: flex; gap: 12px;
+    align-items: center; box-shadow: 0 6px 24px rgba(0,0,0,.25); max-width: calc(100% - 28px); }
+  .toast button { background: transparent; color: var(--accent); font-weight: 700; padding: 0; }
+  @media (prefers-color-scheme: dark) { .toast button { color: #0d5c38; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* Shared shopping list.
+   Like the jetlag map, phones meet in a "room" on ntfy.sh, a free public relay (no account or key).
+   Every post holds the whole list; each item carries its own timestamp, so two phones that edit at the
+   same time are merged item by item instead of overwriting each other. Removed items stay as
+   tombstones for 3 days so the removal reaches every phone.
+   ntfy.sh only keeps posts for 12 hours, so a GitHub Action in the recipe repo saves the list and
+   re-posts it every few hours; any phone that opens the page and finds the room empty re-posts its copy. */
+const RELAY = 'https://ntfy.sh';
+const TOPIC_PREFIX = 'kcal-shop-';
+const FORMAT = 'SL1';
+const KEEP_REMOVED_MS = 3 * 24 * 3600 * 1000;
+const REPOST_AFTER_MS = 6 * 3600 * 1000;
+const ROOM_ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
+
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
+  set(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (_) {} }
+};
+const S = { room: null, name: '', items: {}, offers: [], offerWeek: '', live: false, busy: false,
+            error: null, lastSync: 0, joining: false };
+const app = document.getElementById('app');
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function randomCode(n) {
+  const bytes = new Uint8Array(n); crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => ROOM_ALPHABET[b % ROOM_ALPHABET.length]).join('');
+}
+function normRoom(value) {
+  const text = String(value || '').trim();
+  const m = text.match(/[#?&]room=([a-z0-9]+)/i);
+  const code = (m ? m[1] : text).toLowerCase();
+  return /^[a-z0-9]{8,40}$/.test(code) ? code : null;
+}
+const topicUrl = (path = '') => `${RELAY}/${TOPIC_PREFIX}${S.room}${path}`;
+const inviteLink = () => `${location.origin}${location.pathname}#room=${S.room}`;
+
+/* ---------- list state ---------- */
+function mergeItems(a, b) {
+  const out = {};
+  for (const id of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) {
+    const x = a && a[id], y = b && b[id];
+    out[id] = !x ? y : !y ? x : ((y.t || 0) > (x.t || 0) ? y : x);
+  }
+  return out;
+}
+function prune(items, now = Date.now()) {
+  const out = {};
+  for (const [id, it] of Object.entries(items)) {
+    if (!it || typeof it !== 'object') continue;
+    if (it.r && now - (it.t || 0) > KEEP_REMOVED_MS) continue;
+    out[id] = it;
+  }
+  return out;
+}
+const visible = () => Object.entries(S.items).filter(([, it]) => !it.r);
+function saveLocal() { if (S.room) store.set(`sl-items:${S.room}`, JSON.stringify(S.items)); }
+function loadLocal() {
+  try { S.items = JSON.parse(store.get(`sl-items:${S.room}`) || '{}') || {}; } catch (_) { S.items = {}; }
+}
+
+/* ---------- relay ---------- */
+function parsePayload(text) {
+  try {
+    const o = JSON.parse(text);
+    if (o && o.f === FORMAT && o.items && typeof o.items === 'object') return o;
+  } catch (_) {}
+  return null;
+}
+async function readPost(post) {
+  if (!post || post.event !== 'message') return null;
+  let body = post.message;
+  if (post.attachment && post.attachment.url) {
+    const res = await fetch(post.attachment.url);
+    if (!res.ok) return null;
+    body = await res.text();
+  }
+  return parsePayload(body);
+}
+async function fetchLatest() {
+  const res = await fetch(topicUrl('/json?poll=1&since=all'));
+  if (!res.ok) throw new Error(`relay answered HTTP ${res.status}`);
+  const posts = (await res.text()).split('\n').filter(Boolean)
+    .map((l) => { try { return JSON.parse(l); } catch (_) { return null; } })
+    .filter((m) => m && m.event === 'message');
+  for (let i = posts.length - 1; i >= 0; i--) {
+    const p = await readPost(posts[i]);
+    if (p) return p;
+  }
+  return null;
+}
+function applyRemote(payload) {
+  if (!payload) return false;
+  const before = JSON.stringify(S.items);
+  S.items = prune(mergeItems(S.items, payload.items));
+  const changed = JSON.stringify(S.items) !== before;
+  if (changed) { saveLocal(); render(); }
+  return changed;
+}
+
+let pushTimer = null;
+function schedulePush(delay = 600) { clearTimeout(pushTimer); pushTimer = setTimeout(push, delay); }
+async function push() {
+  if (!S.room) return;
+  if (S.busy) { schedulePush(); return; }
+  S.busy = true; renderStatus();
+  try {
+    const latest = await fetchLatest();            // merge first, so nobody's change is lost
+    if (latest) S.items = prune(mergeItems(S.items, latest.items));
+    saveLocal();
+    const body = JSON.stringify({ f: FORMAT, at: Date.now(), by: S.name, items: S.items });
+    const res = await fetch(topicUrl(), { method: 'POST', body });
+    if (res.status === 429) throw new Error('the relay is busy, retrying in a minute');
+    if (!res.ok) throw new Error(`relay answered HTTP ${res.status}`);
+    S.lastSync = Date.now(); S.error = null;
+  } catch (err) {
+    S.error = `Not synced yet: ${err.message}`;
+    schedulePush(30000);
+  } finally {
+    S.busy = false; render();
+  }
+}
+async function pull() {
+  if (!S.room) return;
+  try {
+    const latest = await fetchLatest();
+    S.lastSync = Date.now(); S.error = null;
+    if (latest) {
+      applyRemote(latest);
+      if (Date.now() - (latest.at || 0) > REPOST_AFTER_MS && visible().length) schedulePush();
+    } else if (Object.keys(S.items).length) {
+      schedulePush();                                // room expired: put our copy back
+    }
+  } catch (err) {
+    S.error = `Offline: ${err.message}`;
+  }
+  render();
+}
+let es = null;
+function connect() {
+  if (es) { es.close(); es = null; }
+  if (!S.room || typeof EventSource !== 'function') return;
+  es = new EventSource(topicUrl('/sse'));
+  es.onopen = () => { S.live = true; renderStatus(); };
+  es.onerror = () => { S.live = false; renderStatus(); };
+  es.onmessage = async (ev) => {
+    try { applyRemote(await readPost(JSON.parse(ev.data))); } catch (_) {}
+  };
+}
+
+/* ---------- actions ---------- */
+function newId() { return randomCode(10); }
+function addItem(text, qty) {
+  text = String(text || '').trim(); qty = String(qty || '').trim();
+  if (!text) return;
+  const now = Date.now();
+  S.items[newId()] = { x: text.slice(0, 120), q: qty.slice(0, 30), n: '', d: 0, b: S.name, c: now, t: now };
+  saveLocal(); render(); schedulePush();
+}
+function update(id, patch) {
+  const it = S.items[id]; if (!it) return;
+  S.items[id] = { ...it, ...patch, t: Date.now() };
+  saveLocal(); render(); schedulePush();
+}
+function removeItem(id) {
+  const it = S.items[id]; if (!it) return;
+  update(id, { r: 1 });
+  toast(`Removed “${it.x}”`, 'Undo', () => update(id, { r: 0 }));
+}
+function clearBought() {
+  const done = visible().filter(([, it]) => it.d);
+  if (!done.length) return;
+  const now = Date.now();
+  for (const [id, it] of done) S.items[id] = { ...it, r: 1, t: now };
+  saveLocal(); render(); schedulePush();
+  toast(`Cleared ${done.length} bought item${done.length === 1 ? '' : 's'}`, 'Undo', () => {
+    const t = Date.now();
+    for (const [id, it] of done) S.items[id] = { ...it, r: 0, t };
+    saveLocal(); render(); schedulePush();
+  });
+}
+
+/* ---------- this week's REMA 1000 offers (offers.json, refreshed daily by the offers workflow) ---------- */
+async function loadOffers() {
+  try {
+    const res = await fetch('offers.json', { cache: 'no-cache' });
+    if (!res.ok) return;
+    const data = await res.json();
+    S.offers = (data.offers || []).map((o) => ({ ...o, low: String(o.h).toLowerCase() }));
+    S.offerWeek = data.label || '';
+    if (S.room && S.name) render();   // the welcome screen has no offer tags; don't wipe what's being typed
+  } catch (_) {}
+}
+const kr = (p) => Number(p).toLocaleString('da-DK', { minimumFractionDigits: Number(p) % 1 ? 2 : 0, maximumFractionDigits: 2 });
+function offerFor(text) {
+  const words = String(text).toLowerCase().match(/[a-zæøåéü]+/g) || [];
+  for (const o of S.offers) {
+    const headWords = o.low.match(/[a-zæøåéü]+/g) || [];
+    for (const w of words) {
+      if ((w.length >= 4 && o.low.includes(w)) || (w.length < 4 && headWords.includes(w))) return o;
+    }
+  }
+  return null;
+}
+
+/* ---------- rendering ---------- */
+let toastTimer = null;
+function toast(msg, actionLabel, action) {
+  document.querySelectorAll('.toast').forEach((t) => t.remove());
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `<span>${esc(msg)}</span>${actionLabel ? `<button type="button">${esc(actionLabel)}</button>` : ''}`;
+  if (actionLabel) el.querySelector('button').onclick = () => { el.remove(); action(); };
+  document.body.appendChild(el);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.remove(), 5000);
+}
+function statusHtml() {
+  const cls = S.error ? 'err' : S.busy ? 'busy' : S.live ? 'live' : '';
+  const label = S.error ? 'Offline' : S.busy ? 'Saving…' : S.live ? 'Live' : 'Connecting…';
+  return `<span class="dot ${cls}"></span>${label}`;
+}
+function renderStatus() { const el = document.getElementById('status'); if (el) el.innerHTML = statusHtml(); }
+
+function itemHtml(id, it) {
+  const offer = !it.d && offerFor(it.x);
+  const meta = [];
+  if (it.n) meta.push(`<span class="note">${esc(it.n)}</span>`);
+  if (it.b) meta.push(`added by ${esc(it.b)}`);
+  return `<li class="${it.d ? 'done' : ''}" data-id="${esc(id)}">
+    <button class="tick" data-act="tick" aria-label="${it.d ? 'Mark as not bought' : 'Mark as bought'}">${it.d ? '✓' : ''}</button>
+    <div class="body">
+      <div class="text">${esc(it.x)}${it.q ? `<span class="qtytag">${esc(it.q)}</span>` : ''}</div>
+      ${meta.length ? `<div class="meta">${meta.join(' ')}</div>` : ''}
+      ${offer ? `<div class="offer">Tilbud: ${esc(offer.h)} – ${esc(kr(offer.p))} kr${offer.d ? ` (${esc(offer.d)})` : ''}</div>` : ''}
+    </div>
+    <button class="del" data-act="del" aria-label="Remove">×</button>
+  </li>`;
+}
+
+function renderSetup() {
+  app.innerHTML = `
+    <header><h1>Shopping list</h1></header>
+    <div class="panel">
+      <h3>Your name</h3>
+      <p>Shown next to the items you add.</p>
+      <input type="text" id="name" placeholder="e.g. Nicklas" value="${esc(S.name)}" autocomplete="given-name" style="width:100%">
+    </div>
+    <div class="panel">
+      <h3>Open your list</h3>
+      <p>Open the invite link you were sent, or paste it here.</p>
+      <div class="row">
+        <input type="text" id="join" placeholder="Invite link or code" value="${esc(S.pendingRoom || '')}">
+        <button class="primary" id="joinBtn">Open</button>
+      </div>
+      <p style="margin-top:14px">No list yet? Start one and send the invite link to the other person.</p>
+      <button class="secondary" id="newBtn">Start a new list</button>
+    </div>`;
+  const nameOk = () => {
+    S.name = document.getElementById('name').value.trim().slice(0, 30);
+    store.set('sl-name', S.name);
+    if (!S.name) { toast('Add your name first'); return false; }
+    return true;
+  };
+  document.getElementById('joinBtn').onclick = () => {
+    if (!nameOk()) return;
+    const room = normRoom(document.getElementById('join').value);
+    if (!room) { toast('That link or code does not look right'); return; }
+    openRoom(room);
+  };
+  document.getElementById('newBtn').onclick = () => { if (nameOk()) openRoom(randomCode(20)); };
+}
+
+function render() {
+  if (!S.room || !S.name) { renderSetup(); return; }
+  const items = visible();
+  const toBuy = items.filter(([, it]) => !it.d).sort((a, b) => (a[1].c || a[1].t) - (b[1].c || b[1].t));
+  const bought = items.filter(([, it]) => it.d).sort((a, b) => b[1].t - a[1].t);
+  const focused = document.activeElement && document.activeElement.id;
+  const draft = { what: (document.getElementById('what') || {}).value || '', qty: (document.getElementById('qty') || {}).value || '' };
+  app.innerHTML = `
+    <header>
+      <h1>Shopping list</h1>
+      <span class="status" id="status">${statusHtml()}</span>
+      <button class="iconbtn" id="menuBtn" aria-label="Settings">⚙</button>
+    </header>
+    ${S.error ? `<div class="error">${esc(S.error)}</div>` : ''}
+    <form class="add" id="addForm" autocomplete="off">
+      <input type="text" class="what" id="what" placeholder="Add an item…" value="${esc(draft.what)}" enterkeyhint="done">
+      <input type="text" class="qty" id="qty" placeholder="Amount" value="${esc(draft.qty)}">
+      <button class="primary" type="submit">Add</button>
+    </form>
+    ${toBuy.length ? `<ul class="list" id="toBuy">${toBuy.map(([id, it]) => itemHtml(id, it)).join('')}</ul>`
+                   : `<div class="empty">Nothing to buy. Add something above.</div>`}
+    ${bought.length ? `<h2>Bought <span class="spacer"></span><button class="secondary" id="clearBtn">Clear bought</button></h2>
+      <ul class="list" id="bought">${bought.map(([id, it]) => itemHtml(id, it)).join('')}</ul>` : ''}
+    ${S.offerWeek ? `<p class="meta" style="margin-top:18px;text-align:center">Red tags: REMA 1000 tilbud, ${esc(S.offerWeek)}</p>` : ''}
+    <div id="menu"></div>`;
+  document.getElementById('addForm').onsubmit = (e) => {
+    e.preventDefault();
+    const what = document.getElementById('what'), qty = document.getElementById('qty');
+    addItem(what.value, qty.value);
+    document.getElementById('what').value = ''; document.getElementById('qty').value = '';
+    document.getElementById('what').focus();
+  };
+  app.querySelectorAll('.list').forEach((ul) => ul.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-act]'); if (!btn) return;
+    const id = btn.closest('li').dataset.id;
+    if (btn.dataset.act === 'tick') update(id, { d: S.items[id].d ? 0 : 1 });
+    else removeItem(id);
+  }));
+  const clearBtn = document.getElementById('clearBtn');
+  if (clearBtn) clearBtn.onclick = clearBought;
+  document.getElementById('menuBtn').onclick = toggleMenu;
+  if (focused === 'what' || focused === 'qty') {
+    const el = document.getElementById(focused); el.focus();
+    try { el.setSelectionRange(el.value.length, el.value.length); } catch (_) {}
+  }
+}
+
+function toggleMenu() {
+  const menu = document.getElementById('menu');
+  if (menu.innerHTML) { menu.innerHTML = ''; return; }
+  menu.innerHTML = `
+    <div class="panel" style="margin-top:18px">
+      <h3>Share this list</h3>
+      <p>Anyone with this link can see and edit the list.</p>
+      <div class="row"><input type="text" readonly value="${esc(inviteLink())}" id="invite">
+        <button class="primary" id="copyBtn">Copy</button></div>
+      <h3 style="margin-top:16px">Your name</h3>
+      <div class="row"><input type="text" id="rename" value="${esc(S.name)}"><button class="secondary" id="renameBtn">Save</button></div>
+      <p style="margin-top:16px">Last synced: ${S.lastSync ? new Date(S.lastSync).toLocaleTimeString() : 'not yet'}</p>
+      <button class="secondary" id="leaveBtn">Leave this list on this phone</button>
+    </div>`;
+  document.getElementById('copyBtn').onclick = async () => {
+    try { await navigator.clipboard.writeText(inviteLink()); toast('Invite link copied'); }
+    catch (_) { document.getElementById('invite').select(); toast('Select and copy the link'); }
+  };
+  document.getElementById('renameBtn').onclick = () => {
+    const v = document.getElementById('rename').value.trim().slice(0, 30);
+    if (v) { S.name = v; store.set('sl-name', v); toast('Name saved'); }
+  };
+  document.getElementById('leaveBtn').onclick = () => {
+    if (!confirm('Leave this list on this phone? The list itself is kept for everyone else.')) return;
+    store.set('sl-room', null); S.room = null; if (es) es.close();
+    history.replaceState(null, '', location.pathname); render();
+  };
+}
+
+function openRoom(room) {
+  S.room = room;
+  store.set('sl-room', room);
+  if (!/#room=/.test(location.hash)) history.replaceState(null, '', `${location.pathname}#room=${room}`);
+  loadLocal(); render(); connect(); pull();
+}
+
+/* ---------- start ---------- */
+S.name = store.get('sl-name') || '';
+const linked = normRoom(location.hash) || normRoom(location.search);
+const saved = store.get('sl-room');
+loadOffers();
+if (linked && S.name) openRoom(linked);
+else if (linked) { S.room = null; S.pendingRoom = linked; render(); }
+else if (saved && S.name) openRoom(saved);
+else render();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { pull(); if (!S.live) connect(); } });
+</script>
+</body>
+</html>
