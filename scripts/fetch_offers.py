@@ -1,12 +1,11 @@
-"""Write offers.json: this week's REMA 1000 avis (Tjek API) for the page's red offer tags.
+"""Write offers.json: this week's REMA 1000 and 365discount avis (Tjek API) for the page's red offer tags.
 
-Stdlib only. Output format: {"label": "Uge NN (from – to)", "offers": [{"h", "p", "d", "to"}]}.
+Stdlib only. Output format: {"label": "REMA 1000 Uge NN (from – to) · 365discount ...", "offers": [{"s", "h", "p", "d", "to"}]}.
 """
 import json, os, re, time, urllib.request
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
-DEALER = "11deC"  # REMA 1000 Denmark
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "offers.json")
 DK = ZoneInfo("Europe/Copenhagen")
 
@@ -28,8 +27,10 @@ def size(u, a, b):
     f = lambda v: "%g" % v
     return (f(a) if a == b or b is None else f"{f(a)}-{f(b)}") + {"pcs": " stk"}.get(u, u or "")
 
-def main():
-    cats = get(f"https://squid-api.tjek.com/v2/catalogs?dealer_id={DEALER}&order_by=-publication_date&offset=0&limit=24")
+SHOPS = [("REMA", "REMA 1000", "11deC"), ("365", "365discount", "DWZE1w")]  # Tjek dealer ids
+
+def shop_offers(dealer):
+    cats = get(f"https://squid-api.tjek.com/v2/catalogs?dealer_id={dealer}&order_by=-publication_date&offset=0&limit=24")
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
     weekly = [c for c in cats if re.match(r"(?i)uge\s*\d+", c.get("label") or "")]
     live = [c for c in weekly if c["run_from"][:19] <= now <= c["run_till"][:19]]
@@ -45,11 +46,23 @@ def main():
                            "to": dk_date(x["run_till"])})
         if len(page) < 100: break
         off += 100
+    return cat, offers
+
+def main():
+    labels, offers = [], []
+    for code, name, dealer in SHOPS:
+        try:
+            cat, offs = shop_offers(dealer)
+        except Exception as e:  # one shop failing shouldn't wipe the other's tags
+            print(f"{name}: failed ({e})"); continue
+        labels.append(f"{name} {cat['label']} ({dk_date(cat['run_from'])} – {dk_date(cat['run_till'])})")
+        offers += [{"s": code, **o} for o in offs]
+        print(labels[-1], len(offs), "offers")
+    if not offers:
+        raise SystemExit("No offers fetched; keeping the old offers.json")
     offers.sort(key=lambda o: o["h"])
-    out = {"label": f"{cat['label']} ({dk_date(cat['run_from'])} – {dk_date(cat['run_till'])})", "offers": offers}
     with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=0)
-    print(out["label"], len(offers), "offers")
+        json.dump({"label": " · ".join(labels), "offers": offers}, f, ensure_ascii=False, indent=0)
 
 if __name__ == "__main__":
     main()

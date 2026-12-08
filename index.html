@@ -52,7 +52,11 @@
   .done .qtytag { text-decoration: line-through; }
   .sub { display: flex; align-items: center; gap: 5px; min-width: 0; max-width: 100%; overflow: hidden; }
   .sub > * { flex: none; } .sub > .note, .sub > .offer { flex: 0 1 auto; min-width: 0; }
-  .offer { overflow: hidden; text-overflow: ellipsis; }
+  /* an offer tag is two pieces: shop + price (never shrinks) and the product name (shrinks with …) */
+  .sub > .op { flex: none; font-weight: 600; border-radius: 5px 0 0 5px; padding-right: 3px; }
+  .sub > .oh { flex: 0 1 auto; min-width: 0; margin-left: -5px; border-radius: 0 5px 5px 0; padding-left: 0;
+    overflow: hidden; text-overflow: ellipsis; }
+  .sub > .note { min-width: 2.5em; }
   .meta { font-size: 12px; color: var(--muted); }
   .by { font-size: 11px; opacity: .85; }
   .note { display: inline-block; background: var(--bg); border: 1px solid var(--line); border-radius: 999px;
@@ -264,7 +268,7 @@ function clearBought() {
   });
 }
 
-/* ---------- this week's REMA 1000 offers (offers.json, refreshed daily by the offers workflow) ---------- */
+/* ---------- this week's REMA 1000 and 365discount offers (offers.json, refreshed daily by the offers workflow) ---------- */
 async function loadOffers() {
   try {
     const res = await fetch('offers.json', { cache: 'no-cache' });
@@ -276,15 +280,18 @@ async function loadOffers() {
   } catch (_) {}
 }
 const kr = (p) => Number(p).toLocaleString('da-DK', { minimumFractionDigits: Number(p) % 1 ? 2 : 0, maximumFractionDigits: 2 });
-function offerFor(text) {
+// At most one offer per shop. A word of the item must start a word of the offer heading
+// ("kylling" → "kyllingebryst"), so "mælk" no longer matches "sødmælksbrød".
+function offersFor(text) {
   const words = String(text).toLowerCase().match(/[a-zæøåéü]+/g) || [];
+  const found = {};
   for (const o of S.offers) {
+    const shop = o.s || 'REMA';
+    if (found[shop]) continue;
     const headWords = o.low.match(/[a-zæøåéü]+/g) || [];
-    for (const w of words) {
-      if ((w.length >= 4 && o.low.includes(w)) || (w.length < 4 && headWords.includes(w))) return o;
-    }
+    if (words.some((w) => headWords.some((h) => (w.length >= 4 ? h.startsWith(w) : h === w)))) found[shop] = o;
   }
-  return null;
+  return Object.values(found);
 }
 
 /* ---------- rendering ---------- */
@@ -307,14 +314,18 @@ function statusHtml() {
 function renderStatus() { const el = document.getElementById('status'); if (el) el.innerHTML = statusHtml(); }
 
 function itemHtml(id, it) {
-  const offer = !it.d && offerFor(it.x);
-  const offerTitle = offer ? `Tilbud: ${offer.h} – ${kr(offer.p)} kr${offer.d ? ` (${offer.d})` : ''}` : '';
+  const offers = it.d ? [] : offersFor(it.x);
+  const shopName = (o) => (o.s === '365' ? '365discount' : 'REMA 1000');
   return `<li class="${it.d ? 'done' : ''}" data-id="${esc(id)}">
     <button class="tick" data-act="tick" aria-label="${it.d ? 'Mark as not bought' : 'Mark as bought'}">${it.d ? '✓' : ''}</button>
     <div class="body">
       <span class="text">${esc(it.x)}</span>
-      ${offer || it.n || it.b ? `<span class="sub">${[
-        offer ? `<span class="offer" title="${esc(offerTitle)}">Tilbud ${esc(kr(offer.p))} kr · ${esc(offer.h)}${offer.d ? ` ${esc(offer.d)}` : ''}</span>` : '',
+      ${offers.length || it.n || it.b ? `<span class="sub">${[
+        ...offers.map((o) => {
+          const t = esc(`Tilbud i ${shopName(o)}: ${o.h} – ${kr(o.p)} kr${o.d ? ` (${o.d})` : ''}`);
+          return `<span class="offer op" title="${t}">${o.s === '365' ? '365' : 'REMA'} ${esc(kr(o.p))} kr</span>`
+               + `<span class="offer oh" title="${t}">${esc(o.h)}${o.d ? ` ${esc(o.d)}` : ''}</span>`;
+        }),
         it.n ? `<span class="note">${esc(it.n)}</span>` : '',
         it.b ? `<span class="meta by">${esc(it.b)}</span>` : ''].join('')}</span>` : ''}
     </div>
@@ -379,7 +390,7 @@ function render() {
                    : `<div class="empty">Nothing to buy. Add something above.</div>`}
     ${bought.length ? `<h2>Bought <span class="spacer"></span><button class="secondary" id="clearBtn">Clear bought</button></h2>
       <ul class="list" id="bought">${bought.map(([id, it]) => itemHtml(id, it)).join('')}</ul>` : ''}
-    ${S.offerWeek ? `<p class="meta" style="margin-top:18px;text-align:center">Red tags: REMA 1000 tilbud, ${esc(S.offerWeek)}</p>` : ''}
+    ${S.offerWeek ? `<p class="meta" style="margin-top:18px;text-align:center">Red tags: tilbud from ${esc(S.offerWeek)}</p>` : ''}
     <div id="menu"></div>`;
   document.getElementById('addForm').onsubmit = (e) => {
     e.preventDefault();
