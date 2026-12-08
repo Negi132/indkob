@@ -300,6 +300,24 @@ function offersFor(text) {
   return Object.values(best).map((b) => b.o);
 }
 
+// Price per kg / litre / piece from the avis size text ("500g", "80-125g", "70cl", "6 stk"), or null.
+function unitPrice(o) {
+  const m = String(o.d || '').toLowerCase().replace(/,/g, '.').match(/^(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?\s*(kg|g|ml|cl|l|stk)$/);
+  if (!m) return null;
+  const amount = (Number(m[1]) + Number(m[2] || m[1])) / 2;
+  const [f, u] = { g: [0.001, 'kg'], kg: [1, 'kg'], ml: [0.001, 'l'], cl: [0.01, 'l'], l: [1, 'l'], stk: [1, 'stk'] }[m[3]];
+  return amount ? { v: Number(o.p) / (amount * f), u } : null;
+}
+// When both shops have the item on offer, which one is cheaper per kg/l/piece (needs ≥ 2% difference).
+function cheaperOffer(offers) {
+  if (offers.length < 2) return null;
+  const [a, b] = offers.map(unitPrice);
+  if (!a || !b || a.u !== b.u) return null;
+  if (a.v < b.v * 0.98) return offers[0];
+  if (b.v < a.v * 0.98) return offers[1];
+  return null;
+}
+
 /* ---------- rendering ---------- */
 let toastTimer = null;
 function toast(msg, actionLabel, action) {
@@ -322,14 +340,19 @@ function renderStatus() { const el = document.getElementById('status'); if (el) 
 function itemHtml(id, it) {
   const offers = it.d ? [] : offersFor(it.x);
   const shopName = (o) => (o.s === '365' ? '365discount' : 'REMA 1000');
+  const cheap = cheaperOffer(offers);   // both shops have it on offer: star the cheaper one and show it first
+  if (cheap) offers.sort((x, y) => (y === cheap) - (x === cheap));
   return `<li class="${it.d ? 'done' : ''}" data-id="${esc(id)}">
     <button class="tick" data-act="tick" aria-label="${it.d ? 'Mark as not bought' : 'Mark as bought'}">${it.d ? '✓' : ''}</button>
     <div class="body">
       <span class="text">${esc(it.x)}</span>
       ${offers.length || it.n || it.b ? `<span class="sub">${[
         ...offers.map((o) => {
-          const t = esc(`Tilbud i ${shopName(o)}: ${o.h} – ${kr(o.p)} kr${o.d ? ` (${o.d})` : ''}`);
-          return `<span class="offer op" title="${t}">${o.s === '365' ? '365' : 'REMA'} ${esc(kr(o.p))} kr</span>`
+          const up = unitPrice(o), best = cheap === o;
+          const t = esc(`Tilbud i ${shopName(o)}: ${o.h} – ${kr(o.p)} kr${o.d ? ` (${o.d})` : ''}`
+            + (up && offers.length > 1 ? ` = ${kr(Math.round(up.v * 10) / 10)} kr/${up.u}` : '')
+            + (best ? '. Billigst af de to butikker.' : ''));
+          return `<span class="offer op${best ? ' best' : ''}" title="${t}">${best ? '★ ' : ''}${o.s === '365' ? '365' : 'REMA'} ${esc(kr(o.p))} kr</span>`
                + `<span class="offer oh" title="${t}">${esc(o.h)}${o.d ? ` ${esc(o.d)}` : ''}</span>`;
         }),
         it.n ? `<span class="note">${esc(it.n)}</span>` : '',
@@ -407,7 +430,7 @@ function render() {
   };
   app.querySelectorAll('.list').forEach((ul) => ul.addEventListener('click', (e) => {
     const tag = e.target.closest('.offer');               // truncated offer tag: tap to read all of it
-    if (tag) { toast(tag.title); return; }
+    if (tag) { toast([...tag.closest('li').querySelectorAll('.offer.op')].map((e) => e.title).join('  |  ')); return; }
     const btn = e.target.closest('button[data-act]'); if (!btn) return;
     const id = btn.closest('li').dataset.id;
     if (btn.dataset.act === 'tick') update(id, { d: S.items[id].d ? 0 : 1 });
