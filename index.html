@@ -54,6 +54,7 @@
   .sub > * { flex: none; } .sub > .note, .sub > .offer { flex: 0 1 auto; min-width: 0; }
   .offer { overflow: hidden; text-overflow: ellipsis; }
   .meta { font-size: 12px; color: var(--muted); }
+  .by { font-size: 11px; opacity: .85; }
   .note { display: inline-block; background: var(--bg); border: 1px solid var(--line); border-radius: 999px;
     padding: 0 6px; font-size: 11.5px; line-height: 16px; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
     white-space: nowrap; vertical-align: bottom; }
@@ -307,16 +308,15 @@ function renderStatus() { const el = document.getElementById('status'); if (el) 
 
 function itemHtml(id, it) {
   const offer = !it.d && offerFor(it.x);
-  const byOther = it.b && it.b !== S.name;          // your own items don't need a name on them
   const offerTitle = offer ? `Tilbud: ${offer.h} – ${kr(offer.p)} kr${offer.d ? ` (${offer.d})` : ''}` : '';
   return `<li class="${it.d ? 'done' : ''}" data-id="${esc(id)}">
     <button class="tick" data-act="tick" aria-label="${it.d ? 'Mark as not bought' : 'Mark as bought'}">${it.d ? '✓' : ''}</button>
     <div class="body">
       <span class="text">${esc(it.x)}</span>
-      ${offer || it.n || byOther ? `<span class="sub">${[
+      ${offer || it.n || it.b ? `<span class="sub">${[
         offer ? `<span class="offer" title="${esc(offerTitle)}">Tilbud ${esc(kr(offer.p))} kr · ${esc(offer.h)}${offer.d ? ` ${esc(offer.d)}` : ''}</span>` : '',
         it.n ? `<span class="note">${esc(it.n)}</span>` : '',
-        byOther ? `<span class="meta">${esc(it.b)}</span>` : ''].join('')}</span>` : ''}
+        it.b ? `<span class="meta by">${esc(it.b)}</span>` : ''].join('')}</span>` : ''}
     </div>
     ${it.q ? `<span class="qtytag">${esc(it.q)}</span>` : ''}
     <button class="del" data-act="del" aria-label="Remove">×</button>
