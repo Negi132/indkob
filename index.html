@@ -280,18 +280,24 @@ async function loadOffers() {
   } catch (_) {}
 }
 const kr = (p) => Number(p).toLocaleString('da-DK', { minimumFractionDigits: Number(p) % 1 ? 2 : 0, maximumFractionDigits: 2 });
-// At most one offer per shop. A word of the item must start a word of the offer heading
-// ("kylling" → "kyllingebryst"), so "mælk" no longer matches "sødmælksbrød".
+// At most one offer per shop: the one sharing the most words with the item. A word of the item must start a
+// word of the offer heading ("kylling" → "kyllingebryst"), and short words like "max" or "æg" only count
+// when they are all the item has, so "Pepsi Max" doesn't pick up "Lay's Max chips".
 function offersFor(text) {
   const words = String(text).toLowerCase().match(/[a-zæøåéü]+/g) || [];
-  const found = {};
+  const hasLong = words.some((w) => w.length >= 4);
+  const best = {};
   for (const o of S.offers) {
     const shop = o.s || 'REMA';
-    if (found[shop]) continue;
     const headWords = o.low.match(/[a-zæøåéü]+/g) || [];
-    if (words.some((w) => headWords.some((h) => (w.length >= 4 ? h.startsWith(w) : h === w)))) found[shop] = o;
+    const hit = (w) => headWords.some((h) => (w.length >= 4 ? h.startsWith(w) : h === w));
+    const long = words.filter((w) => w.length >= 4 && hit(w)).length;
+    const short = words.filter((w) => w.length < 4 && hit(w)).length;
+    if (hasLong ? !long : !short) continue;
+    const score = long * 2 + short;
+    if (!best[shop] || score > best[shop].score) best[shop] = { o, score };
   }
-  return Object.values(found);
+  return Object.values(best).map((b) => b.o);
 }
 
 /* ---------- rendering ---------- */
