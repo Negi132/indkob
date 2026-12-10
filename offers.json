@@ -1,20 +1,6 @@
 {
-"label": "REMA 1000 Uge 50 (2026-12-06 – 2026-12-12) · 365discount Uge 49 (2026-12-03 – 2026-12-09)",
+"label": "REMA 1000 Uge 50 (2026-12-06 – 2026-12-12) · 365discount Uge 50 (2026-12-10 – 2026-12-16)",
 "offers": [
-{
-"s": "365",
-"h": "1664, Breezer eller Somersby",
-"p": 13,
-"d": "27.5-33cl",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "3-Stjernet pålæg",
-"p": 10,
-"d": "70-90g",
-"to": "2026-12-09"
-},
 {
 "s": "REMA",
 "h": "3-stjernet pålæg",
@@ -24,17 +10,17 @@
 },
 {
 "s": "365",
-"h": "365 minirisk parfumefri opvaskemiddel eller Coop rengøringsservietter",
-"p": 10,
-"d": "1 stk",
-"to": "2026-12-09"
+"h": "365 minirisk eller Coop vaskemiddel",
+"p": 22,
+"d": "1l",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "7-Morgen morgenmad",
-"p": 22,
-"d": "500-600g",
-"to": "2026-12-09"
+"h": "AMA madlavning",
+"p": 10,
+"d": "330ml",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -42,6 +28,13 @@
 "p": 59,
 "d": "70cl",
 "to": "2026-12-12"
+},
+{
+"s": "365",
+"h": "Adobe Reserva",
+"p": 39,
+"d": "75cl",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -52,31 +45,10 @@
 },
 {
 "s": "365",
-"h": "Ajax eller Bref duo rengøringsmiddel",
-"p": 22,
-"d": "1 stk",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Ama flydende eller Naturli’ smørbar",
-"p": 14,
-"d": "1 stk",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Anarkist, Humlesovs, Julesovs eller !PA øl*",
-"p": 18,
-"d": "44cl",
-"to": "2026-12-09"
-},
-{
-"s": "365",
 "h": "Andebryst",
-"p": 19,
+"p": 15,
 "d": "160-200g",
-"to": "2026-12-09"
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -86,25 +58,11 @@
 "to": "2026-12-12"
 },
 {
-"s": "365",
-"h": "Andelår",
-"p": 19,
-"d": "180-220g",
-"to": "2026-12-09"
-},
-{
 "s": "REMA",
 "h": "Anthon Berg chokoladeæske eller Spangsberg New Originals",
 "p": 59,
 "d": "155-500g",
 "to": "2026-12-12"
-},
-{
-"s": "365",
-"h": "Ap Rosso eller Bianco",
-"p": 30,
-"d": "75cl",
-"to": "2026-12-09"
 },
 {
 "s": "REMA",
@@ -135,6 +93,20 @@
 "to": "2026-12-12"
 },
 {
+"s": "365",
+"h": "Arla laktosefri mælk",
+"p": 15,
+"d": "1l",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Arla laktosefri piskefløde eller hytteost",
+"p": 14,
+"d": "250ml",
+"to": "2026-12-16"
+},
+{
 "s": "REMA",
 "h": "Asgaard Ost",
 "p": 45,
@@ -143,17 +115,10 @@
 },
 {
 "s": "365",
-"h": "Ayoga te, Irma te eller Fredsted Chai Latte",
-"p": 27,
-"d": "8-17 stk",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "BORNHOLMERGRISEN ribbensteg",
-"p": 49,
-"d": "0.5kg",
-"to": "2026-12-09"
+"h": "BORNHOLMERGRISEN hakket grisekød 8-12% eller julemedister",
+"p": 25,
+"d": "400g",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -161,6 +126,13 @@
 "p": 8,
 "d": "125g",
 "to": "2026-12-12"
+},
+{
+"s": "365",
+"h": "Bagatella Zinfandel, Giordano Organic, Exhib' Rosé eller Cava Recoda",
+"p": 59,
+"d": "75cl",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -177,34 +149,6 @@
 "to": "2026-12-12"
 },
 {
-"s": "365",
-"h": "Barebells proteinbar eller shake",
-"p": 18,
-"d": "1 stk",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Bavaria 6-pak eller Leffe øl",
-"p": 26,
-"d": "33-75cl",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Beauvais survarer",
-"p": 16,
-"d": "310-580g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Blanc 1664, Carlsberg eller Tuborg øl",
-"p": 79,
-"d": "33cl",
-"to": "2026-12-09"
-},
-{
 "s": "REMA",
 "h": "Blue Keld",
 "p": 3,
@@ -213,31 +157,31 @@
 },
 {
 "s": "365",
-"h": "Bodylab creatine eller Whey milkshake",
-"p": 129,
-"d": "1 stk",
-"to": "2026-12-09"
+"h": "Blue Keld",
+"p": 5,
+"d": "100cl",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Buko smøreost",
-"p": 15,
-"d": "200g",
-"to": "2026-12-09"
+"h": "Bornholmerkiksen, Tuc 3-pak eller ostekiks",
+"p": 20,
+"d": "175-300g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Burmester 10 Year Old Tawny Special Edition eller Bread & Butter*",
-"p": 99,
-"d": "75cl",
-"to": "2026-12-09"
+"h": "Brøndums Snaps",
+"p": 79,
+"d": "70cl",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Carletti drage",
-"p": 10,
-"d": "70g",
-"to": "2026-12-09"
+"h": "Burger Boost original, smoky twist eller hakket oksekød 8-12%",
+"p": 39,
+"d": "300-400g",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -248,17 +192,24 @@
 },
 {
 "s": "365",
-"h": "Cheasy hytteost",
-"p": 12,
-"d": "250g",
-"to": "2026-12-09"
+"h": "Chester Falls Zinfandel eller Southbank Sauvignon Blanc",
+"p": 50,
+"d": "75cl",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Coca-Cola Squash eller Fanta 24-pak",
-"p": 79,
-"d": "33cl",
-"to": "2026-12-09"
+"h": "Cirkel Kaffe, Gevalia eller Café Noir formalet kaffe eller Cirkel Kaffe hele bønner",
+"p": 45,
+"d": "400-500g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Coca-Cola eller Fanta",
+"p": 17,
+"d": "150cl",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -276,178 +227,185 @@
 },
 {
 "s": "365",
-"h": "Cocio eller 16 serien",
-"p": 18,
-"d": "60-100cl",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Coop Tex Mex",
-"p": 9,
-"d": "230-370g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Coop biksemad eller chicken tandoori",
-"p": 25,
-"d": "400-500g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Coop cevapcici, frikadeller eller hakket gris & kalv 8-12%",
+"h": "Colgate mundpleje",
 "p": 29,
-"d": "300-500g",
-"to": "2026-12-09"
+"d": "150-500ml",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Coop creme fraiche eller fraiche",
-"p": 15,
-"d": "500g",
-"to": "2026-12-09"
+"h": "Confit De Canard",
+"p": 89,
+"d": "750g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Coop entrecote, ribeye eller hakket oksekød 8-12%",
-"p": 99,
-"d": "400-1000g",
-"to": "2026-12-09"
+"h": "Coop Grana Padano",
+"p": 25,
+"d": "150g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Coop fersk dej",
-"p": 10,
-"d": "275-400g",
-"to": "2026-12-09"
+"h": "Coop Grande pizza",
+"p": 35,
+"d": "570-605g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Coop giant køkkenrulle",
+"h": "Coop Premium soft toiletpapir eller Luxury strong køkkenrulle",
 "p": 20,
 "d": "1 stk",
-"to": "2026-12-09"
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Coop italiana eller Deep pan pizza",
-"p": 22,
-"d": "300-435g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Coop kartofler fra Storøhage",
+"h": "Coop appelsiner",
 "p": 10,
-"d": "2kg",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Coop kiksemarked",
-"p": 14,
-"d": "120-140g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Coop koteletter, stegeflæsk eller nakkekoteletter",
-"p": 39,
-"d": "500g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Coop kylling",
-"p": 35,
-"d": "750-1500g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Coop kyllingebryst",
-"p": 25,
-"d": "280g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Coop proteinshake",
-"p": 15,
-"d": "500g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Coop risengrød, risalamande eller Søndergaard grønlangkål",
-"p": 25,
-"d": "400-1000g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Coop skæreost",
-"p": 45,
-"d": "495g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Coop snackpeber",
-"p": 18,
-"d": "500g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Coop store klementiner",
-"p": 25,
 "d": "1.5kg",
-"to": "2026-12-09"
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Coop sweet bites - mini snackpeber",
-"p": 10,
-"d": "150g",
-"to": "2026-12-09"
+"h": "Coop bacon i skiver eller i tern*",
+"p": 12,
+"d": "100-150g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Coop tarteletfyld",
+"h": "Coop flødeis",
+"p": 29,
+"d": "500ml",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Coop hvidløgsbrød, madbrød eller ciabatta baguette",
 "p": 15,
-"d": "300g",
-"to": "2026-12-09"
+"d": "270-440g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Coop tarteletter",
+"h": "Coop kartofler",
 "p": 10,
-"d": "225g",
-"to": "2026-12-09"
+"d": "450-1000g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Coop æbleskiver",
+"h": "Coop kartofler på glas",
+"p": 12,
+"d": "425g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Coop lammefjordskartofler fra Storøhage",
+"p": 12,
+"d": "1.5kg",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Coop ovnklar flæskesteg",
+"p": 8.95,
+"d": "0.5kg",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Coop proteinbar eller High5 elektrolyt",
+"p": 10,
+"d": "39-50g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Coop romkugler, træstammer eller mazarintærte*",
+"p": 12,
+"d": "200-275g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Coop sild",
+"p": 17,
+"d": "245-490g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Coop sildefileter eller rejer*",
+"p": 22,
+"d": "150-400g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Coop stegeflæsk",
+"p": 59,
+"d": "1000g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Coop store Alexander Lucas pærer",
+"p": 24,
+"d": "6 stk",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Coop svesker",
 "p": 15,
-"d": "560g",
-"to": "2026-12-09"
+"d": "250g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Coop økologiske appelsiner",
-"p": 16,
-"d": "1kg",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Cremefine",
+"h": "Coop tortilla",
 "p": 10,
-"d": "250ml",
-"to": "2026-12-09"
+"d": "320-370g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Coop tærte eller færdigret",
+"p": 15,
+"d": "220-400g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Corny Big müslibar",
+"p": 6,
+"d": "40-50g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Corona, Leffe, Peroni eller Singha øl",
+"p": 12,
+"d": "33cl",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Cream cookies 10-pak*",
+"p": 10,
+"d": "230g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Cremant de Haut Mouleyre eller Maison Belvrey Bourgogne Chardonnay",
+"p": 69,
+"d": "75cl",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -455,6 +413,13 @@
 "p": 9,
 "d": "250ml",
 "to": "2026-12-12"
+},
+{
+"s": "365",
+"h": "Cultura drikkeyoghurt eller yoghurt",
+"p": 12,
+"d": "1 stk",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -465,38 +430,59 @@
 },
 {
 "s": "365",
-"h": "Dame- eller herrestrømper",
-"p": 49,
+"h": "Dame eller herre fleecejakke",
+"p": 79,
 "d": "1 stk",
-"to": "2026-12-09"
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Danonino Go yoghurt",
-"p": 4,
-"d": "70g",
-"to": "2026-12-09"
+"h": "Dame- eller herreskindhandsker",
+"p": 69,
+"d": "1 stk",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Det Gode fra Schulstad",
+"h": "Dameslippers eller -pyjamasbukser",
+"p": 69,
+"d": "1 stk",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Dan cake premium kager",
+"p": 18,
+"d": "350g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Danske gulerødder fra Lammefjordspakkeriet",
 "p": 8,
-"d": "500-950g",
-"to": "2026-12-09"
+"d": "700g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Disney Prinsesse dukker",
-"p": 129,
-"d": "1 stk",
-"to": "2026-12-09"
+"h": "Danske æbler",
+"p": 22,
+"d": "1.5kg",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Dyne",
-"p": 99,
-"d": "1 stk",
-"to": "2026-12-09"
+"h": "Den Gamle Fabrik marmelade",
+"p": 25,
+"d": "350-425g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Dolmio pastasauce",
+"p": 18,
+"d": "440-470g",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -504,6 +490,13 @@
 "p": 25,
 "d": "200-400g",
 "to": "2026-12-12"
+},
+{
+"s": "365",
+"h": "Elvital shampoo",
+"p": 65,
+"d": "1000ml",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -514,24 +507,10 @@
 },
 {
 "s": "365",
-"h": "Eriks sauce",
-"p": 20,
-"d": "230ml",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Falasco Ripasso Superiore, Prosecco Barocco eller Arthur Metz Riesling",
-"p": 59,
-"d": "75cl",
-"to": "2026-12-09"
-},
-{
-"s": "365",
 "h": "Faxe Kondi eller Pepsi Max",
-"p": 19,
-"d": "150cl",
-"to": "2026-12-09"
+"p": 79,
+"d": "33cl",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -548,6 +527,27 @@
 "to": "2026-12-12"
 },
 {
+"s": "365",
+"h": "Fiskefileter",
+"p": 15,
+"d": "400g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Frijsenborg hel kylling",
+"p": 69,
+"d": "1350g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Frijsenborg kyllingemarked",
+"p": 39,
+"d": "260-700g",
+"to": "2026-12-16"
+},
+{
 "s": "REMA",
 "h": "Friland Hakket dansk grisekød 8-12%, grise- og oksekød 8-12% eller julemedister",
 "p": 39,
@@ -556,17 +556,31 @@
 },
 {
 "s": "365",
-"h": "Fun eller Scoop læskedrik",
-"p": 10,
-"d": "50cl",
-"to": "2026-12-09"
+"h": "Friland økologisk pålæg eller postej*",
+"p": 16,
+"d": "70-200g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Giordano Ricarico Prestige",
-"p": 39,
-"d": "75cl",
-"to": "2026-12-09"
+"h": "Galle & Jessen pålægschokolade",
+"p": 50,
+"d": "324g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Garnmarked",
+"p": 10,
+"d": "1 stk",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Glaseret juleskinke",
+"p": 69,
+"d": "1100g",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -574,13 +588,6 @@
 "p": 15,
 "d": "1.8-2kg",
 "to": "2026-12-12"
-},
-{
-"s": "365",
-"h": "Gluten mel",
-"p": 12,
-"d": "2000g",
-"to": "2026-12-09"
 },
 {
 "s": "REMA",
@@ -598,24 +605,24 @@
 },
 {
 "s": "365",
-"h": "God Morgen classic",
-"p": 18,
-"d": "850ml",
-"to": "2026-12-09"
+"h": "Glyngøre ferske lakseportioner",
+"p": 39,
+"d": "225g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Gourmet Gold eller Vitakraft beef Stick",
-"p": 5,
-"d": "12-85g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Graasten Sønderjyske Fristelser pålægssalat",
+"h": "Glyngøre tun",
 "p": 10,
-"d": "140g",
-"to": "2026-12-09"
+"d": "105g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Graasten italiensk- eller karrysalat",
+"p": 12,
+"d": "250g",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -668,59 +675,31 @@
 },
 {
 "s": "365",
-"h": "Gustav fersk andebryst",
-"p": 29,
-"d": "250g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
 "h": "Gustav landand",
 "p": 79,
 "d": "3000g",
-"to": "2026-12-09"
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Gustav landand",
-"p": 119,
-"d": "3200g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Gårdlykke pålæg",
-"p": 15,
-"d": "60-80g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Hakket grisekød 4-7% eller 8-12%",
-"p": 20,
-"d": "400-500g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Hans Baer",
-"p": 45,
-"d": "75cl",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Harboe julebryg*",
-"p": 25,
+"h": "Harboe sodavand",
+"p": 3,
 "d": "33cl",
-"to": "2026-12-09"
+"to": "2026-12-16"
 },
 {
 "s": "365",
 "h": "Haribo slikpose",
-"p": 10,
-"d": "120g",
-"to": "2026-12-09"
+"p": 35,
+"d": "325-375g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Havets fiske- eller laksefrikadeller",
+"p": 20,
+"d": "200-260g",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -731,10 +710,10 @@
 },
 {
 "s": "365",
-"h": "Head & Shoulders, Poly Swing eller Taft",
-"p": 22,
-"d": "150-250ml",
-"to": "2026-12-09"
+"h": "Heineken eller Royal øl*",
+"p": 69,
+"d": "33cl",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -745,17 +724,17 @@
 },
 {
 "s": "365",
-"h": "Heinz ketchup",
-"p": 29,
-"d": "1000g",
-"to": "2026-12-09"
+"h": "Heinz eller Kraft mayonnaise",
+"p": 15,
+"d": "1 stk",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Hellmann´s mayonnaise eller Dijon sennep",
-"p": 22,
-"d": "1 stk",
-"to": "2026-12-09"
+"h": "Herregårdsrødkål",
+"p": 12,
+"d": "720g",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -766,143 +745,122 @@
 },
 {
 "s": "365",
-"h": "Irma Danish Butter Cookies",
-"p": 50,
-"d": "454g",
-"to": "2026-12-09"
+"h": "Højer økologisk spegepølse",
+"p": 30,
+"d": "200g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Hønsekød i tern",
+"p": 30,
+"d": "300g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Icebergsalat",
+"p": 11,
+"d": "1 stk",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Innocent kids smoothies",
+"p": 20,
+"d": "150ml",
+"to": "2026-12-16"
 },
 {
 "s": "365",
 "h": "Irma MANDEL ØKOLOGISK",
 "p": 25,
 "d": "1 stk",
-"to": "2026-12-09"
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Irma Petit Four fra Sv. Michelsen Chokolade*",
-"p": 65,
-"d": "100g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Irma delikatesse pålæg",
-"p": 20,
-"d": "70-80g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Irma gammeldags modnede sild",
+"h": "Irma Manchego eller Queso Iberico Reserva",
 "p": 35,
-"d": "245-455g",
-"to": "2026-12-09"
+"d": "150-200g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Irma gourmet-saltet flæskesteg",
-"p": 45,
-"d": "0.5kg",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Irma kirsebærsauce",
-"p": 39,
-"d": "335g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Irma lakridskugler fra Sv. Michelsen Chokolade",
-"p": 35,
-"d": "110g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Irma mandler eller nødder*",
-"p": 35,
-"d": "100-300g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Irma marcipanbrød fra Sv. Michelsen Chokolade*",
-"p": 12,
-"d": "35g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Irma net",
-"p": 69,
-"d": "1 stk",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Irma pålægssalater",
-"p": 25,
-"d": "150-175g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Irma remoulade eller mayonnaise i pose",
+"h": "Irma frisk pappardelle eller tagliolini",
 "p": 15,
-"d": "200-250g",
-"to": "2026-12-09"
+"d": "250g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Irma rugbrød",
-"p": 20,
-"d": "750g",
-"to": "2026-12-09"
+"h": "Irma knækbrød",
+"p": 22,
+"d": "190-220g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Irma rødvin eller hvidvin i boks",
-"p": 119,
-"d": "2.25l",
-"to": "2026-12-09"
+"h": "Irma oliven",
+"p": 10,
+"d": "70g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Irma røget-, gravad-, varmrøget laks eller vannamei rejer",
-"p": 39,
-"d": "125-170g",
-"to": "2026-12-09"
+"h": "Irma pitabrød",
+"p": 18,
+"d": "440g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Irma sauce",
-"p": 12,
-"d": "245-260g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Irma træstammer med appelsin og krokant fra Glean*",
-"p": 49,
-"d": "180g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Irma økologisk chokoladeplade*",
+"h": "Irma pålægschokolade",
 "p": 29,
-"d": "100g",
-"to": "2026-12-09"
+"d": "128g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Jacobsen, To Øl Implosion eller Easy pilsner",
-"p": 50,
-"d": "33cl",
-"to": "2026-12-09"
+"h": "Irma tørsaltet bacon",
+"p": 42,
+"d": "300g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Irma økologisk marmelade",
+"p": 39,
+"d": "375g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Irma økologisk nougat fra Økoladen",
+"p": 42,
+"d": "100g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Irma økologisk surdejsbaguette",
+"p": 29,
+"d": "400g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Jensens Køkken flæskestegs- eller andesauce",
+"p": 12,
+"d": "350ml",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Julestjerne",
+"p": 49,
+"d": "1 stk",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -913,10 +871,10 @@
 },
 {
 "s": "365",
-"h": "Kaiserdom, Oranjeboom eller Praga øl",
-"p": 8,
-"d": "50cl",
-"to": "2026-12-09"
+"h": "K-Salat bearnaisesauce",
+"p": 18,
+"d": "325g",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -927,17 +885,10 @@
 },
 {
 "s": "365",
-"h": "Karen Volf kagemarked",
-"p": 18,
-"d": "144-200g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
 "h": "Karolines Køkken risalamande",
-"p": 15,
-"d": "450g",
-"to": "2026-12-09"
+"p": 8,
+"d": "150g",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -948,38 +899,38 @@
 },
 {
 "s": "365",
-"h": "Kims chips eller 3-pak dip",
-"p": 18,
-"d": "42-255g",
-"to": "2026-12-09"
+"h": "Katjes slikpose*",
+"p": 30,
+"d": "250g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Klovborg eller Cheasy skiveost",
+"h": "Kellogg's morgenmad",
+"p": 32,
+"d": "330-500g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Kims chips eller nødder",
+"p": 16,
+"d": "128-160g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Kleenex lommeletter",
+"p": 12,
+"d": "1 stk",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Klorin eller Cillit Bang rengøringsmiddel",
 "p": 25,
-"d": "200-240g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Klovborg skæreost",
-"p": 75,
-"d": "810g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Knorr bouillon, sauce eller jævner",
-"p": 10,
-"d": "57-400g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Knorr færdigret",
-"p": 22,
-"d": "262-303g",
-"to": "2026-12-09"
+"d": "500-750ml",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -996,25 +947,11 @@
 "to": "2026-12-12"
 },
 {
-"s": "365",
-"h": "Kærgården smørbar",
-"p": 15,
-"d": "200g",
-"to": "2026-12-09"
-},
-{
 "s": "REMA",
 "h": "L'Oréal men shower gel eller Fructis hårpleje",
 "p": 49,
 "d": "400-1000ml",
 "to": "2026-12-12"
-},
-{
-"s": "365",
-"h": "LEGO ® æsker",
-"p": 120,
-"d": "1 stk",
-"to": "2026-12-09"
 },
 {
 "s": "REMA",
@@ -1039,31 +976,31 @@
 },
 {
 "s": "365",
-"h": "Legal Zin i boks",
-"p": 99,
-"d": "3l",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Legefavoritter",
-"p": 79,
+"h": "Libero comfort eller up&go bleer",
+"p": 65,
 "d": "1 stk",
-"to": "2026-12-09"
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Linie Aquavit",
-"p": 99,
-"d": "70cl",
-"to": "2026-12-09"
+"h": "Lillebror ostehaps",
+"p": 29,
+"d": "18g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Livol vitaminer",
-"p": 79,
-"d": "1 stk",
-"to": "2026-12-09"
+"h": "Luftig skyr",
+"p": 8,
+"d": "125g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Lurpak smør eller smørbar",
+"p": 15,
+"d": "200g",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -1080,39 +1017,11 @@
 "to": "2026-12-12"
 },
 {
-"s": "365",
-"h": "Marabou barer",
-"p": 10,
-"d": "50-60g",
-"to": "2026-12-09"
-},
-{
 "s": "REMA",
 "h": "Marabou kage",
 "p": 20,
 "d": "132-175g",
 "to": "2026-12-12"
-},
-{
-"s": "365",
-"h": "Marabou plade",
-"p": 14,
-"d": "87-92g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Massagepistol",
-"p": 49,
-"d": "1 stk",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Matilde kakao skummetmælk",
-"p": 15,
-"d": "1l",
-"to": "2026-12-09"
 },
 {
 "s": "REMA",
@@ -1137,10 +1046,17 @@
 },
 {
 "s": "365",
-"h": "Merrild instant eller formalet kaffe",
-"p": 65,
-"d": "150-500g",
-"to": "2026-12-09"
+"h": "Monastere Abbey, Nørrebro Bryghus eller Sol*",
+"p": 10,
+"d": "33-50cl",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Monster Energy",
+"p": 14,
+"d": "50cl",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -1164,18 +1080,18 @@
 "to": "2026-12-12"
 },
 {
+"s": "365",
+"h": "Mutti hakkede tomater",
+"p": 10,
+"d": "400g",
+"to": "2026-12-16"
+},
+{
 "s": "REMA",
 "h": "Nemt & Grønt Fransk vinaigrette",
 "p": 5,
 "d": "35g",
 "to": "2026-12-12"
-},
-{
-"s": "365",
-"h": "Neophos opvasketabs",
-"p": 99,
-"d": "1 stk",
-"to": "2026-12-09"
 },
 {
 "s": "REMA",
@@ -1186,10 +1102,10 @@
 },
 {
 "s": "365",
-"h": "Neutral vaskemiddel",
-"p": 32,
-"d": "1 stk",
-"to": "2026-12-09"
+"h": "Neutral krops- eller hårpleje",
+"p": 20,
+"d": "50-500ml",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -1197,6 +1113,13 @@
 "p": 15,
 "d": "200g",
 "to": "2026-12-12"
+},
+{
+"s": "365",
+"h": "Nordthy slikpose*",
+"p": 20,
+"d": "170g",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -1235,24 +1158,10 @@
 },
 {
 "s": "365",
-"h": "Pama grødris",
-"p": 10,
-"d": "450g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Paradiso asparges",
-"p": 15,
-"d": "240g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Parkeringshus",
-"p": 99,
-"d": "1 stk",
-"to": "2026-12-09"
+"h": "Peka brunede kartofler eller Coop flødekartofler",
+"p": 18,
+"d": "700g",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -1260,6 +1169,13 @@
 "p": 8,
 "d": "1.5l",
 "to": "2026-12-12"
+},
+{
+"s": "365",
+"h": "Philadelphia",
+"p": 15,
+"d": "200g",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -1284,10 +1200,10 @@
 },
 {
 "s": "365",
-"h": "Pude",
-"p": 49,
-"d": "1 stk",
-"to": "2026-12-09"
+"h": "Pålækker pålæg*",
+"p": 12,
+"d": "90-100g",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -1522,24 +1438,10 @@
 },
 {
 "s": "365",
-"h": "Red Bull eller Vitamin Well",
-"p": 13,
-"d": "25-50cl",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Revet pizzatopping",
-"p": 10,
-"d": "175g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Rexona deodorant eller Neutral håndsæbe",
-"p": 15,
-"d": "50-250ml",
-"to": "2026-12-09"
+"h": "Ribena",
+"p": 20,
+"d": "85cl",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -1547,6 +1449,13 @@
 "p": 20,
 "d": "85cl",
 "to": "2026-12-12"
+},
+{
+"s": "365",
+"h": "Riberhus eller Castello Aged Havarti",
+"p": 49,
+"d": "400g",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -1557,10 +1466,17 @@
 },
 {
 "s": "365",
-"h": "Royal Greenland Diskobay kutterrejer",
-"p": 39,
-"d": "230g",
-"to": "2026-12-09"
+"h": "Rose kyllingetoppings",
+"p": 16,
+"d": "150g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Royal Club eller Shaker",
+"p": 13,
+"d": "27.5-33cl",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -1568,13 +1484,6 @@
 "p": 10,
 "d": "1l",
 "to": "2026-12-12"
-},
-{
-"s": "365",
-"h": "Rynkeby blandet saft",
-"p": 10,
-"d": "1l",
-"to": "2026-12-09"
 },
 {
 "s": "REMA",
@@ -1585,24 +1494,24 @@
 },
 {
 "s": "365",
-"h": "Røget- eller gravad laks",
-"p": 35,
-"d": "200g",
-"to": "2026-12-09"
+"h": "Schulstad Signaturbrød",
+"p": 15,
+"d": "750-850g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "SB Deleøl, Skovlyst eller Thisted øl",
+"h": "Schulstad levebrød hvedebrød eller sødmælksbrød",
+"p": 20,
+"d": "485-800g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Semper to go grød",
 "p": 10,
-"d": "50cl",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Santagata olivenolie",
-"p": 69,
-"d": "1l",
-"to": "2026-12-09"
+"d": "90g",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -1613,17 +1522,17 @@
 },
 {
 "s": "365",
-"h": "Sko-, strømpe og handsketørrer",
-"p": 49,
-"d": "1 stk",
-"to": "2026-12-09"
+"h": "Skrabeæg",
+"p": 25,
+"d": "10 stk",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Skyr, Thise økologisk proteinrig yoghurt eller Coop yoghurt",
-"p": 10,
-"d": "400-1000g",
-"to": "2026-12-09"
+"h": "Skridsikre damestrømper med for",
+"p": 29,
+"d": "1 stk",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -1633,32 +1542,11 @@
 "to": "2026-12-12"
 },
 {
-"s": "365",
-"h": "Smirnoff Ice",
-"p": 10,
-"d": "27.5cl",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Smirnoff Vodka, Captain Morgan, Kahlua, 1-Enkelt Bitter, Gordon's Gin eller Finlandia Vodka",
-"p": 89,
-"d": "70cl",
-"to": "2026-12-09"
-},
-{
 "s": "REMA",
 "h": "Snackgulerødder",
 "p": 6,
 "d": "200g",
 "to": "2026-12-12"
-},
-{
-"s": "365",
-"h": "Sonic bamse",
-"p": 49,
-"d": "1 stk",
-"to": "2026-12-09"
 },
 {
 "s": "REMA",
@@ -1669,31 +1557,10 @@
 },
 {
 "s": "365",
-"h": "Spangsberg is",
-"p": 32,
-"d": "450ml",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Spier Signature",
-"p": 35,
-"d": "75cl",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Spil",
-"p": 59,
-"d": "1 stk",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Spisemodne avocadoer",
-"p": 20,
-"d": "3 stk",
-"to": "2026-12-09"
+"h": "State eller Powerade",
+"p": 10,
+"d": "40-50cl",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -1704,10 +1571,24 @@
 },
 {
 "s": "365",
-"h": "Strikhue",
-"p": 49,
+"h": "Stuhr shampoo eller balsam",
+"p": 39,
+"d": "200ml",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Super Kræs dressing eller kebabbrød",
+"p": 20,
 "d": "1 stk",
-"to": "2026-12-09"
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Super Kræs klassisk kebab",
+"p": 32,
+"d": "275g",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -1718,17 +1599,66 @@
 },
 {
 "s": "365",
-"h": "Tegneplade i akryl med LED-lys inkl. tusser",
+"h": "The Flag eller Paris Seduction i boks",
 "p": 99,
-"d": "1 stk",
-"to": "2026-12-09"
+"d": "3l",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Thise økologisk tapasost eller blue",
+"h": "Thise yoghurt, aktiv yoghurt eller acido",
+"p": 18,
+"d": "1 stk",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Thise økologisk græsk inspireret yoghurt",
+"p": 32,
+"d": "1kg",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Thise økologisk jerseymælk",
+"p": 14,
+"d": "1l",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Thise økologisk ost",
+"p": 35,
+"d": "248g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Thise økologisk skiveost",
 "p": 25,
-"d": "150-180g",
-"to": "2026-12-09"
+"d": "180-200g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Thise økologisk skyr eller græsk inspireret yoghurt",
+"p": 15,
+"d": "400g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Thise økologisk skæreost",
+"p": 49,
+"d": "432g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Toffifee, Werthers eller Riesen*",
+"p": 20,
+"d": "125-135g",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -1739,17 +1669,17 @@
 },
 {
 "s": "365",
-"h": "Toms slikpose",
-"p": 35,
-"d": "375g",
-"to": "2026-12-09"
+"h": "Toms slikposer eller Go'e stænger*",
+"p": 10,
+"d": "100-130g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Toms snebolde",
-"p": 20,
+"h": "Toms snebolde*",
+"p": 15,
 "d": "124g",
-"to": "2026-12-09"
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -1760,10 +1690,10 @@
 },
 {
 "s": "365",
-"h": "Traktor",
-"p": 129,
-"d": "1 stk",
-"to": "2026-12-09"
+"h": "Toms, marcipanbrød eller guld barrer*",
+"p": 10,
+"d": "40-45g",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -1781,24 +1711,17 @@
 },
 {
 "s": "365",
-"h": "Tulip bacon",
-"p": 35,
-"d": "125g",
-"to": "2026-12-09"
+"h": "Tuborg øl*",
+"p": 38,
+"d": "33cl",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Tulip leverpostej",
-"p": 16,
-"d": "400g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Twist eller Nestle poser mini",
-"p": 30,
-"d": "145-200g",
-"to": "2026-12-09"
+"h": "Tullamore Dew Whiskey, Fernet-Branca Bitter eller Gammel Dansk Bitter",
+"p": 119,
+"d": "70cl",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -1823,24 +1746,31 @@
 },
 {
 "s": "365",
-"h": "Valsemøllen brød- eller kageblanding",
-"p": 15,
-"d": "250-900g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Walkers cookies",
-"p": 25,
-"d": "150g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Wasa knækbrød",
+"h": "Valsemøllen hvedemel",
 "p": 12,
-"d": "110-275g",
-"to": "2026-12-09"
+"d": "2000g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Varmrøget-, røget- eller gravad laks",
+"p": 20,
+"d": "100g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Vel opvaskemiddel",
+"p": 15,
+"d": "500ml",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "X-RAY",
+"p": 5,
+"d": "50cl",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -1854,105 +1784,63 @@
 "h": "Xtra! frikadeller",
 "p": 15,
 "d": "200-250g",
-"to": "2026-12-09"
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Xtra! hel kylling",
+"h": "Xtra! kyllingebryst eller -inderfilet",
 "p": 39,
-"d": "1450g",
-"to": "2026-12-09"
+"d": "600g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Xtra! kyllingebryst med lage, -inderfilet. -lårmix eller Rose hakket kylling 7-10%",
-"p": 55,
-"d": "800-1500g",
-"to": "2026-12-09"
+"h": "Xtra! læskedrik",
+"p": 7,
+"d": "1l",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Xtra! skinkestrimler eller Coop pepperoni",
-"p": 12,
-"d": "150-200g",
-"to": "2026-12-09"
+"h": "Xtra! müsli eller granola",
+"p": 20,
+"d": "500-1000g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Yellow Tail*",
-"p": 40,
-"d": "75cl",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Zendium tandpasta",
-"p": 29,
-"d": "50ml",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Änglamark økologisk Parmigiano Reggiano",
-"p": 40,
-"d": "150g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Änglamark økologisk flerkorn- eller speltstykker",
-"p": 16,
-"d": "420g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Änglamark økologisk flæskesteg",
-"p": 49,
-"d": "0.5kg",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Änglamark økologisk kirsebærsauce",
-"p": 24,
-"d": "400g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Änglamark økologisk knækbrød",
-"p": 22,
-"d": "180g",
-"to": "2026-12-09"
-},
-{
-"s": "365",
-"h": "Änglamark økologisk pasta",
-"p": 13,
+"h": "Xtra! pasta",
+"p": 5,
 "d": "500g",
-"to": "2026-12-09"
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Änglamark økologisk røget- eller varmrøget laks",
-"p": 39,
+"h": "Xtra! skraldeposer",
+"p": 6,
+"d": "1 stk",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Änglamark økologisk chokolade",
+"p": 25,
 "d": "100g",
-"to": "2026-12-09"
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Änglamark økologiske grøntsager",
-"p": 12,
-"d": "400-450g",
-"to": "2026-12-09"
+"h": "Änglamark økologiske skoleagurker",
+"p": 10,
+"d": "250g",
+"to": "2026-12-16"
 },
 {
 "s": "365",
-"h": "Änglamark økologiske salater - skyllet og klar til brug",
-"p": 14,
-"d": "75g",
-"to": "2026-12-09"
+"h": "Årskalendere 2027",
+"p": 15,
+"d": "1 stk",
+"to": "2026-12-16"
 },
 {
 "s": "REMA",
@@ -1960,6 +1848,20 @@
 "p": 25,
 "d": "10 stk",
 "to": "2026-12-12"
+},
+{
+"s": "365",
+"h": "Økolandet økologisk revet ost",
+"p": 15,
+"d": "140g",
+"to": "2026-12-16"
+},
+{
+"s": "365",
+"h": "Økologisk Godmorgen eller Valsølille juice",
+"p": 25,
+"d": "850ml",
+"to": "2026-12-16"
 }
 ]
 }
