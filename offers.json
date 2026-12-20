@@ -1,5 +1,5 @@
 {
-"label": "REMA 1000 Uge 51B (2026-12-17 – 2026-12-23) · 365discount Uge 51 - A (2026-12-17 – 2026-12-24)",
+"label": "REMA 1000 Uge 52 (2026-12-20 – 2026-12-23) · 365discount Uge 51 - A (2026-12-17 – 2026-12-24)",
 "offers": [
 {
 "s": "365",
@@ -37,13 +37,6 @@
 "to": "2026-12-24"
 },
 {
-"s": "REMA",
-"h": "Aalborg Taffel Akvavit, Rød Grød eller Jensen Bitter",
-"p": 69,
-"d": "70cl",
-"to": "2026-12-23"
-},
-{
 "s": "365",
 "h": "Amarone Terre di Verona, Moillard Chablis eller Burmester 10 Year Old Tawny Special Edition*",
 "p": 99,
@@ -58,13 +51,6 @@
 "to": "2026-12-24"
 },
 {
-"s": "REMA",
-"h": "Anthon Berg Blomme i madeira, jordbær i mousserende vin eller Baileys tærter",
-"p": 25,
-"d": "175-192.5g",
-"to": "2026-12-23"
-},
-{
 "s": "365",
 "h": "Anthon Berg Guldæske eller Hjerteæske",
 "p": 55,
@@ -72,18 +58,18 @@
 "to": "2026-12-24"
 },
 {
+"s": "REMA",
+"h": "Araldica Barolo Flori DOCG",
+"p": 99,
+"d": "75cl",
+"to": "2026-12-23"
+},
+{
 "s": "365",
 "h": "Arla24 sødmælk",
 "p": 4.95,
 "d": "1l",
 "to": "2026-12-24"
-},
-{
-"s": "REMA",
-"h": "Astrale Vino Rosso",
-"p": 50,
-"d": "75cl",
-"to": "2026-12-23"
 },
 {
 "s": "365",
@@ -170,6 +156,13 @@
 "to": "2026-12-24"
 },
 {
+"s": "REMA",
+"h": "Chemin des Papes Châteauneuf du Pape",
+"p": 99,
+"d": "75cl",
+"to": "2026-12-23"
+},
+{
 "s": "365",
 "h": "Cirkel, BKI eller Karat instant kaffe*",
 "p": 30,
@@ -177,11 +170,25 @@
 "to": "2026-12-24"
 },
 {
+"s": "REMA",
+"h": "Clementiner",
+"p": 7,
+"d": "1kg",
+"to": "2026-12-23"
+},
+{
 "s": "365",
 "h": "Coca-Cola, Fanta eller Squash*",
 "p": 59,
 "d": "33cl",
 "to": "2026-12-24"
+},
+{
+"s": "REMA",
+"h": "Coca-Cola, Fanta, Tuborg Squash eller Schweppes",
+"p": 7,
+"d": "1.25-1.5l",
+"to": "2026-12-23"
 },
 {
 "s": "365",
@@ -352,13 +359,6 @@
 "to": "2026-12-24"
 },
 {
-"s": "REMA",
-"h": "Danske brune kartofler",
-"p": 10,
-"d": "1.5kg",
-"to": "2026-12-23"
-},
-{
 "s": "365",
 "h": "Danske løg fra Månsson",
 "p": 8,
@@ -371,13 +371,6 @@
 "p": 25,
 "d": "600g",
 "to": "2026-12-24"
-},
-{
-"s": "REMA",
-"h": "Diamond Hill",
-"p": 89,
-"d": "3l",
-"to": "2026-12-23"
 },
 {
 "s": "365",
@@ -399,6 +392,13 @@
 "p": 29.95,
 "d": "0.5kg",
 "to": "2026-12-24"
+},
+{
+"s": "REMA",
+"h": "Fiskemandens Karry, krydder eller marinerede sild",
+"p": 15,
+"d": "290-530g",
+"to": "2026-12-23"
 },
 {
 "s": "365",
@@ -464,13 +464,6 @@
 "to": "2026-12-24"
 },
 {
-"s": "REMA",
-"h": "Haribo slikpose",
-"p": 10,
-"d": "120g",
-"to": "2026-12-23"
-},
-{
 "s": "365",
 "h": "Heineken eller Royal øl",
 "p": 79,
@@ -478,18 +471,25 @@
 "to": "2026-12-24"
 },
 {
+"s": "REMA",
+"h": "Hel and",
+"p": 79,
+"d": "3000g",
+"to": "2026-12-23"
+},
+{
+"s": "REMA",
+"h": "Humlum Tarteletter",
+"p": 9,
+"d": "225g",
+"to": "2026-12-23"
+},
+{
 "s": "365",
 "h": "Hyacintdekoration",
 "p": 89,
 "d": "1 stk",
 "to": "2026-12-24"
-},
-{
-"s": "REMA",
-"h": "Häagen-Dazs is",
-"p": 32,
-"d": "460ml",
-"to": "2026-12-23"
 },
 {
 "s": "365",
@@ -625,6 +625,27 @@
 "to": "2026-12-24"
 },
 {
+"s": "REMA",
+"h": "Julius Fersk andebryst",
+"p": 29,
+"d": "200-250g",
+"to": "2026-12-23"
+},
+{
+"s": "REMA",
+"h": "Julius Fersk andebryststeg",
+"p": 75,
+"d": "700g",
+"to": "2026-12-23"
+},
+{
+"s": "REMA",
+"h": "Julius Fersk andelår",
+"p": 25,
+"d": "200-250g",
+"to": "2026-12-23"
+},
+{
 "s": "365",
 "h": "K-Salat pålægssalat",
 "p": 10,
@@ -639,11 +660,25 @@
 "to": "2026-12-24"
 },
 {
+"s": "REMA",
+"h": "Karolines Køkken piskefløde 36% eller Arla sødmælk 3.5%",
+"p": 3.95,
+"d": "0.5-1l",
+"to": "2026-12-23"
+},
+{
 "s": "365",
 "h": "Karolines Køkken risalamande",
 "p": 15,
 "d": "450g",
 "to": "2026-12-24"
+},
+{
+"s": "REMA",
+"h": "Kartofler",
+"p": 7,
+"d": "2kg",
+"to": "2026-12-23"
 },
 {
 "s": "365",
@@ -665,13 +700,6 @@
 "p": 49,
 "d": "325-900g",
 "to": "2026-12-24"
-},
-{
-"s": "REMA",
-"h": "Klassisk kirsebærsauce",
-"p": 20,
-"d": "530g",
-"to": "2026-12-23"
 },
 {
 "s": "365",
@@ -717,16 +745,9 @@
 },
 {
 "s": "REMA",
-"h": "Løg",
-"p": 6,
-"d": "1kg",
-"to": "2026-12-23"
-},
-{
-"s": "REMA",
-"h": "Main'Or petit brie eller Kilmeaden lagret cheddar",
-"p": 25,
-"d": "250-350g",
+"h": "Lurpak Smør, smørbar eller plantebaseret",
+"p": 7,
+"d": "200g",
 "to": "2026-12-23"
 },
 {
@@ -786,20 +807,6 @@
 "to": "2026-12-24"
 },
 {
-"s": "REMA",
-"h": "Nørmark Røget hamburgerryg",
-"p": 20,
-"d": "0.5kg",
-"to": "2026-12-23"
-},
-{
-"s": "REMA",
-"h": "Nørmark Røget juleskinke",
-"p": 24.95,
-"d": "0.5kg",
-"to": "2026-12-23"
-},
-{
 "s": "365",
 "h": "Oreo eller Prince kiks",
 "p": 15,
@@ -829,100 +836,86 @@
 },
 {
 "s": "REMA",
-"h": "Pasqua",
-"p": 29,
+"h": "Pasqua Amarone della Valpolicella DOC",
+"p": 99,
 "d": "75cl",
 "to": "2026-12-23"
 },
 {
 "s": "REMA",
-"h": "Pasqua Desire Lush & Zin Primitivo",
-"p": 50,
-"d": "75cl",
+"h": "Pepsi Max eller Faxe Kondi",
+"p": 3,
+"d": "33cl",
 "to": "2026-12-23"
 },
 {
 "s": "REMA",
-"h": "Pasqua Ripasso Valpolicella Black Label",
-"p": 50,
-"d": "75cl",
+"h": "Pepsi Max eller Faxe Kondi",
+"p": 72,
+"d": "33cl",
 "to": "2026-12-23"
 },
 {
 "s": "REMA",
-"h": "REMA 1000 Dansk julemedister",
-"p": 10,
+"h": "Peter Larsen Kaffe Blanding 66",
+"p": 30,
+"d": "400g",
+"to": "2026-12-23"
+},
+{
+"s": "REMA",
+"h": "REMA 1000 Danske rødspættefileter",
+"p": 59,
+"d": "400g",
+"to": "2026-12-23"
+},
+{
+"s": "REMA",
+"h": "REMA 1000 Fersk laksefilet",
+"p": 89,
+"d": "600g",
+"to": "2026-12-23"
+},
+{
+"s": "REMA",
+"h": "REMA 1000 Frilandsgris Hakket grisekød 8-12%, skinkekød 4-7% eller medister",
+"p": 25,
+"d": "400g",
+"to": "2026-12-23"
+},
+{
+"s": "REMA",
+"h": "REMA 1000 Frilandsgris Ovnklar flæskesteg",
+"p": 59,
+"d": "1500-1800g",
+"to": "2026-12-23"
+},
+{
+"s": "REMA",
+"h": "REMA 1000 Hakket dansk grisekød 8-12%",
+"p": 15,
 "d": "500g",
 "to": "2026-12-23"
 },
 {
 "s": "REMA",
-"h": "REMA 1000 Dansk ovnklar flæskesteg Uden ben",
-"p": 6.95,
-"d": "0.5kg",
+"h": "REMA 1000 Hel dansk kylling",
+"p": 39,
+"d": "1350g",
 "to": "2026-12-23"
 },
 {
 "s": "REMA",
-"h": "REMA 1000 Frilandsgris Bag-selv leverpostej",
-"p": 15,
-"d": "400g",
+"h": "REMA 1000 Hele bønner",
+"p": 99,
+"d": "1kg",
 "to": "2026-12-23"
 },
 {
 "s": "REMA",
-"h": "REMA 1000 Frilandsgris Rå dansk rullepølse",
-"p": 49.95,
-"d": "0.5kg",
-"to": "2026-12-23"
-},
-{
-"s": "REMA",
-"h": "REMA 1000 Grønlandske rejer",
-"p": 20,
-"d": "200g",
-"to": "2026-12-23"
-},
-{
-"s": "REMA",
-"h": "REMA 1000 Hakket dansk grise- og kalvekød 8-12% eller kyllingekød 7-10%",
-"p": 20,
-"d": "400-500g",
-"to": "2026-12-23"
-},
-{
-"s": "REMA",
-"h": "REMA 1000 Hakket dansk oksekød med grønt",
-"p": 25,
-"d": "400g",
-"to": "2026-12-23"
-},
-{
-"s": "REMA",
-"h": "REMA 1000 Kyllingebrystfilet",
-"p": 25,
-"d": "280g",
-"to": "2026-12-23"
-},
-{
-"s": "REMA",
-"h": "REMA 1000 Ovnklare danske rødspættefileter",
-"p": 15,
-"d": "300g",
-"to": "2026-12-23"
-},
-{
-"s": "REMA",
-"h": "REMA 1000 Sildefileter",
-"p": 25,
-"d": "400g",
-"to": "2026-12-23"
-},
-{
-"s": "REMA",
-"h": "REMA 1000 Svesker uden sten",
-"p": 9,
-"d": "200g",
+"h": "REMA 1000 Lakridskonfekt, engelsk vingummi eller fudge",
+"p": 10,
+"d": "120-250g",
 "to": "2026-12-23"
 },
 {
@@ -976,44 +969,9 @@
 },
 {
 "s": "REMA",
-"h": "Røde tulipaner",
-"p": 49,
-"d": "1 stk",
-"to": "2026-12-23"
-},
-{
-"s": "REMA",
-"h": "Rødkål",
-"p": 2,
-"d": "0.5kg",
-"to": "2026-12-23"
-},
-{
-"s": "REMA",
-"h": "Røget eller gravad laks",
-"p": 30,
-"d": "180g",
-"to": "2026-12-23"
-},
-{
-"s": "REMA",
-"h": "Schulstad Signaturbrød",
-"p": 15,
-"d": "750-850g",
-"to": "2026-12-23"
-},
-{
-"s": "REMA",
-"h": "Skrabeæg M/L",
-"p": 15,
-"d": "10 stk",
-"to": "2026-12-23"
-},
-{
-"s": "REMA",
-"h": "Slagter Lampe Spegepølse, guldleverpølse eller kålpølser",
-"p": 25,
-"d": "300-400g",
+"h": "Schulstad Det Gode brød",
+"p": 8,
+"d": "400-950g",
 "to": "2026-12-23"
 },
 {
@@ -1022,13 +980,6 @@
 "p": 49,
 "d": "150g",
 "to": "2026-12-24"
-},
-{
-"s": "REMA",
-"h": "Spangsberg eller Nørregade chokolade",
-"p": 29,
-"d": "190-220g",
-"to": "2026-12-23"
 },
 {
 "s": "365",
@@ -1043,13 +994,6 @@
 "p": 25,
 "d": "1.5kg",
 "to": "2026-12-24"
-},
-{
-"s": "REMA",
-"h": "Stryhn's Sylte eller postej",
-"p": 15,
-"d": "275-400g",
-"to": "2026-12-23"
 },
 {
 "s": "365",
@@ -1074,9 +1018,9 @@
 },
 {
 "s": "REMA",
-"h": "Sønderjysk Kål Hakket hvidkål eller økologisk grønkål",
-"p": 15,
-"d": "500g",
+"h": "Taffel Chips eller snacks",
+"p": 7,
+"d": "110-175g",
 "to": "2026-12-23"
 },
 {
@@ -1108,13 +1052,6 @@
 "to": "2026-12-24"
 },
 {
-"s": "REMA",
-"h": "Toms Guldknas",
-"p": 10,
-"d": "75g",
-"to": "2026-12-23"
-},
-{
 "s": "365",
 "h": "Toms karameller*",
 "p": 20,
@@ -1130,9 +1067,16 @@
 },
 {
 "s": "REMA",
-"h": "Tulip Bacon i skiver",
-"p": 20,
-"d": "100g",
+"h": "Tuborg eller Carlsberg",
+"p": 3.5,
+"d": "33cl",
+"to": "2026-12-23"
+},
+{
+"s": "REMA",
+"h": "Tuborg eller Carlsberg",
+"p": 84,
+"d": "33cl",
 "to": "2026-12-23"
 },
 {
@@ -1143,25 +1087,11 @@
 "to": "2026-12-24"
 },
 {
-"s": "REMA",
-"h": "Twist, Daim, Marabou eller Kvikk Lunsj bites",
-"p": 25,
-"d": "130-145g",
-"to": "2026-12-23"
-},
-{
 "s": "365",
 "h": "Valpolicella Ripasso Terre di Verona",
 "p": 39,
 "d": "75cl",
 "to": "2026-12-24"
-},
-{
-"s": "REMA",
-"h": "Vinterkålsalat",
-"p": 15,
-"d": "400g",
-"to": "2026-12-23"
 },
 {
 "s": "365",
