@@ -17,7 +17,7 @@
 },
 {
 "s": "365",
-"h": "1664, Breezer eller Somersby",
+"h": "1664, Breezer eller Somersby*",
 "p": 13,
 "d": "27.5-33cl",
 "to": "2026-12-24"
@@ -38,7 +38,7 @@
 },
 {
 "s": "365",
-"h": "Amarone Terre di Verona, Moillard Chablis eller Burmester 10 Year Old Tawny Special Edition*",
+"h": "Amarone Terre di Verona, Moillard Chablis eller Burmester 10 Year Old Tawny Special Edition",
 "p": 99,
 "d": "75cl",
 "to": "2026-12-24"
@@ -52,7 +52,7 @@
 },
 {
 "s": "365",
-"h": "Anthon Berg Guldæske eller Hjerteæske",
+"h": "Anthon Berg Guldæske eller Hjerteæske*",
 "p": 55,
 "d": "155-200g",
 "to": "2026-12-24"
@@ -75,7 +75,7 @@
 "s": "365",
 "h": "BORNHOLMERGRISEN flæskesteg",
 "p": 45,
-"d": "0.5kg",
+"d": "500g",
 "to": "2026-12-24"
 },
 {
@@ -96,7 +96,7 @@
 "s": "365",
 "h": "Biotex vaskemiddel eller Dun-let skyllemiddel",
 "p": 25,
-"d": "1 stk",
+"d": "1200ml",
 "to": "2026-12-24"
 },
 {
@@ -122,7 +122,7 @@
 },
 {
 "s": "365",
-"h": "Carlsberg eller Tuborg øl",
+"h": "Carlsberg eller Tuborg øl*",
 "p": 79,
 "d": "33cl",
 "to": "2026-12-24"
@@ -178,7 +178,7 @@
 },
 {
 "s": "365",
-"h": "Coca-Cola, Fanta eller Squash*",
+"h": "Coca-Cola, Fanta eller Squash",
 "p": 59,
 "d": "33cl",
 "to": "2026-12-24"
@@ -290,7 +290,7 @@
 },
 {
 "s": "365",
-"h": "Coop risengrød, Søndergaard risalamande eller grønlangkål*",
+"h": "Coop risengrød, Søndergaard risalamande eller grønlangkål",
 "p": 22,
 "d": "400-1000g",
 "to": "2026-12-24"
@@ -312,7 +312,7 @@
 {
 "s": "365",
 "h": "Coop skrabeæg",
-"p": 19,
+"p": 15,
 "d": "8 stk",
 "to": "2026-12-24"
 },
@@ -367,7 +367,7 @@
 },
 {
 "s": "365",
-"h": "Den Gamle Fabrik marmelade*",
+"h": "Den Gamle Fabrik marmelade",
 "p": 25,
 "d": "600g",
 "to": "2026-12-24"
@@ -381,7 +381,7 @@
 },
 {
 "s": "365",
-"h": "Faxe Kondi eller Pepsi Max",
+"h": "Faxe Kondi eller Pepsi Max*",
 "p": 10,
 "d": "150cl",
 "to": "2026-12-24"
@@ -409,7 +409,7 @@
 },
 {
 "s": "365",
-"h": "Fynbo hyggeli kirsebærsauce*",
+"h": "Fynbo hyggeli kirsebærsauce",
 "p": 10,
 "d": "500g",
 "to": "2026-12-24"
@@ -430,7 +430,7 @@
 },
 {
 "s": "365",
-"h": "Grimbergen eller Jacobsen øl",
+"h": "Grimbergen eller Jacobsen øl*",
 "p": 22,
 "d": "75cl",
 "to": "2026-12-24"
@@ -500,21 +500,21 @@
 },
 {
 "s": "365",
-"h": "Hülten stænger*",
+"h": "Hülten stænger",
 "p": 30,
 "d": "265g",
 "to": "2026-12-24"
 },
 {
 "s": "365",
-"h": "Innocent juice eller Kids smoothie*",
+"h": "Innocent juice eller Kids smoothie",
 "p": 30,
 "d": "600-1350ml",
 "to": "2026-12-24"
 },
 {
 "s": "365",
-"h": "Irma Danish Butter Cookies",
+"h": "Irma Danish Butter Cookies*",
 "p": 50,
 "d": "454g",
 "to": "2026-12-24"
@@ -535,7 +535,7 @@
 },
 {
 "s": "365",
-"h": "Irma formalet eller hele kaffebønner*",
+"h": "Irma formalet eller hele kaffebønner",
 "p": 49,
 "d": "350-500g",
 "to": "2026-12-24"
@@ -556,28 +556,28 @@
 },
 {
 "s": "365",
-"h": "Irma halehængt laks*",
+"h": "Irma halehængt laks",
 "p": 99,
 "d": "450-650g",
 "to": "2026-12-24"
 },
 {
 "s": "365",
-"h": "Irma lakridskugler fra Sv. Michelsen Chokolade",
+"h": "Irma lakridskugler fra Sv. Michelsen Chokolade*",
 "p": 35,
 "d": "110g",
 "to": "2026-12-24"
 },
 {
 "s": "365",
-"h": "Irma mandler eller nødder",
+"h": "Irma mandler eller nødder*",
 "p": 35,
 "d": "100-300g",
 "to": "2026-12-24"
 },
 {
 "s": "365",
-"h": "Irma marcipanbrød fra Sv. Michelsen Chokolade",
+"h": "Irma marcipanbrød fra Sv. Michelsen Chokolade*",
 "p": 14,
 "d": "35g",
 "to": "2026-12-24"
@@ -605,7 +605,7 @@
 },
 {
 "s": "365",
-"h": "Irma træstammer fra Glean",
+"h": "Irma træstammer fra Glean*",
 "p": 49,
 "d": "180g",
 "to": "2026-12-24"
@@ -682,21 +682,21 @@
 },
 {
 "s": "365",
-"h": "Katjes slikpose*",
+"h": "Katjes slikpose",
 "p": 10,
 "d": "75-80g",
 "to": "2026-12-24"
 },
 {
 "s": "365",
-"h": "Kettle cooked chips eller Øffer flæskesvær",
+"h": "Kettle cooked chips eller Øffer flæskesvær*",
 "p": 14,
 "d": "75-150g",
 "to": "2026-12-24"
 },
 {
 "s": "365",
-"h": "KiMs XL nødder",
+"h": "KiMs XL nødder*",
 "p": 49,
 "d": "325-900g",
 "to": "2026-12-24"
@@ -710,7 +710,7 @@
 },
 {
 "s": "365",
-"h": "Kohberg Velsmag",
+"h": "Kohberg Velsmag*",
 "p": 10,
 "d": "1 stk",
 "to": "2026-12-24"
@@ -724,7 +724,7 @@
 },
 {
 "s": "365",
-"h": "Kungfu Girl Riesling eller Guigal Côtes-du-Rhône",
+"h": "Kungfu Girl Riesling eller Guigal Côtes-du-Rhône*",
 "p": 89,
 "d": "75cl",
 "to": "2026-12-24"
@@ -759,7 +759,7 @@
 },
 {
 "s": "365",
-"h": "Mandler, valnødde- eller hasselnødderkerner*",
+"h": "Mandler, valnødde- eller hasselnødderkerner",
 "p": 75,
 "d": "500-850g",
 "to": "2026-12-24"
@@ -794,7 +794,7 @@
 },
 {
 "s": "365",
-"h": "Nestlé, Mars eller Marabou bars*",
+"h": "Nestlé, Mars eller Marabou bars",
 "p": 10,
 "d": "38-50g",
 "to": "2026-12-24"
@@ -808,7 +808,7 @@
 },
 {
 "s": "365",
-"h": "Oreo eller Prince kiks",
+"h": "Oreo eller Prince kiks*",
 "p": 15,
 "d": "150-167g",
 "to": "2026-12-24"
@@ -922,7 +922,7 @@
 "s": "365",
 "h": "Red Bull 8-pak",
 "p": 79,
-"d": "50cl",
+"d": "25cl",
 "to": "2026-12-24"
 },
 {
@@ -934,7 +934,7 @@
 },
 {
 "s": "365",
-"h": "Ritter Sport*",
+"h": "Ritter Sport",
 "p": 16,
 "d": "100g",
 "to": "2026-12-24"
@@ -983,7 +983,7 @@
 },
 {
 "s": "365",
-"h": "Spier i boks",
+"h": "Spier i boks*",
 "p": 109,
 "d": "3l",
 "to": "2026-12-24"
@@ -1004,7 +1004,7 @@
 },
 {
 "s": "365",
-"h": "Svaneke økologisk øl",
+"h": "Svaneke økologisk øl*",
 "p": 18,
 "d": "44cl",
 "to": "2026-12-24"
@@ -1025,7 +1025,7 @@
 },
 {
 "s": "365",
-"h": "Taffel chips*",
+"h": "Taffel chips",
 "p": 7,
 "d": "110-175g",
 "to": "2026-12-24"
@@ -1095,7 +1095,7 @@
 },
 {
 "s": "365",
-"h": "Wasa knækbrød, runda eller crackers",
+"h": "Wasa knækbrød, runda eller crackers*",
 "p": 18,
 "d": "150-330g",
 "to": "2026-12-24"
