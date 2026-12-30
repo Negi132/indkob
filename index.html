@@ -77,6 +77,9 @@
   .row { display: flex; gap: 8px; flex-wrap: wrap; }
   .row input { flex: 1; }
   .error { color: var(--offer); font-size: 13px; margin: -2px 2px 8px; }
+  .errdetail { color: var(--muted); font-size: 11.5px; margin-top: 2px; word-break: break-word; }
+  .diag { font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin: 8px 0 0; }
   .linkbtn { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; }
   .toast { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%);
     background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 12px; display: flex; gap: 12px;
@@ -168,7 +171,7 @@ async function readPost(post) {
 }
 async function fetchLatest() {
   const res = await fetch(topicUrl('/json?poll=1&since=all'));
-  if (!res.ok) throw new Error(`relay answered HTTP ${res.status}`);
+  if (!res.ok) throw Object.assign(new Error(`relay answered HTTP ${res.status}`), { res });
   const posts = (await res.text()).split('\n').filter(Boolean)
     .map((l) => { try { return JSON.parse(l); } catch (_) { return null; } })
     .filter((m) => m && m.event === 'message');
@@ -194,8 +197,9 @@ function applyRemote(payload) {
 let pushTimer = null, failures = 0;
 const backoff = () => Math.min(300000, 15000 * 2 ** Math.min(failures, 5));   // 15 s, 30 s, 1 min … 5 min
 function schedulePush(delay = 600) { clearTimeout(pushTimer); pushTimer = setTimeout(push, delay); }
-function syncError(err, res) {
+function syncError(err, res, what) {
   failures++;
+  S.errDetail = `${what || 'sync'}: ${res ? `HTTP ${res.status}` : `${(err && err.name) || 'Error'}: ${(err && err.message) || err}`}`;
   if (res && res.status === 429) return 'The sync service is busy (too many requests). Retrying shortly.';
   if (res) return `The sync service answered with an error (HTTP ${res.status}). Retrying shortly.`;
   return "Can't reach the sync service (ntfy.sh). Your changes are kept on this phone and sync when it's back.";
@@ -217,7 +221,7 @@ async function push() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     syncOk(); S.pending = false;
   } catch (err) {
-    S.error = syncError(err, res && !res.ok ? res : null); S.pending = true;
+    S.error = syncError(err, res && !res.ok ? res : null, res ? 'saving' : 'saving (no answer)'); S.pending = true;
     schedulePush(backoff());
   } finally {
     S.busy = false; render();
@@ -237,7 +241,7 @@ async function pull(force) {
     }
     if (S.pending) schedulePush();                   // changes made while offline
   } catch (err) {
-    S.error = syncError(err);
+    S.error = syncError(err, err && err.res, 'reading the list');
   }
   render();
 }
@@ -434,7 +438,8 @@ function render() {
       <span class="status" id="status">${statusHtml()}</span>
       <button class="iconbtn" id="menuBtn" aria-label="Settings">⚙</button>
     </header>
-    ${S.error ? `<div class="error">${esc(S.error)} <button class="linkbtn" id="retryBtn">Try again</button></div>` : ''}
+    ${S.error ? `<div class="error">${esc(S.error)} <button class="linkbtn" id="retryBtn">Try again</button>
+      ${S.errDetail ? `<div class="errdetail">Details: ${esc(S.errDetail)}</div>` : ''}</div>` : ''}
     <form class="add" id="addForm" autocomplete="off">
       <input type="text" class="what" id="what" placeholder="Add an item…" value="${esc(draft.what)}" enterkeyhint="done">
       <input type="text" class="qty" id="qty" placeholder="Qty" value="${esc(draft.qty)}">
@@ -483,6 +488,9 @@ function toggleMenu() {
       <h3 style="margin-top:16px">Your name</h3>
       <div class="row"><input type="text" id="rename" value="${esc(S.name)}"><button class="secondary" id="renameBtn">Save</button></div>
       <p style="margin-top:16px">Last synced: ${S.lastSync ? new Date(S.lastSync).toLocaleTimeString() : 'not yet'}</p>
+      <div class="row"><button class="secondary" id="diagBtn">Test connection</button>
+        <button class="secondary" id="diagCopy" hidden>Copy results</button></div>
+      <div class="diag" id="diagOut" hidden></div>
       <button class="secondary" id="leaveBtn">Leave this list on this phone</button>
     </div>`;
   document.getElementById('copyBtn').onclick = async () => {
@@ -493,11 +501,51 @@ function toggleMenu() {
     const v = document.getElementById('rename').value.trim().slice(0, 30);
     if (v) { S.name = v; store.set('sl-name', v); toast('Name saved'); }
   };
+  document.getElementById('diagBtn').onclick = async () => {
+    const out = document.getElementById('diagOut'), copy = document.getElementById('diagCopy');
+    out.hidden = false; out.textContent = 'Testing…';
+    const text = await diagnose((line) => { out.textContent = line; });
+    out.textContent = text; copy.hidden = false;
+    copy.onclick = async () => { try { await navigator.clipboard.writeText(text); toast('Results copied'); } catch (_) { toast('Take a screenshot instead'); } };
+  };
   document.getElementById('leaveBtn').onclick = () => {
     if (!confirm('Leave this list on this phone? The list itself is kept for everyone else.')) return;
     store.set('sl-room', null); S.room = null; if (es) es.close();
     history.replaceState(null, '', location.pathname); render();
   };
+}
+
+/* Connection test (⚙ → Test connection): tries each kind of request the list makes, so a failure on one
+   phone can be pinned down from a screenshot. Writes only to a throwaway test topic, never to the list. */
+async function diagnose(progress) {
+  const lines = [`Page: ${location.host}${location.pathname}  room: ${S.room ? S.room.slice(0, 4) + '…' + S.room.length : 'none'}`,
+    `Browser: ${navigator.userAgent}`, `Online: ${navigator.onLine}  live: ${S.live}  last error: ${S.errDetail || 'none'}`];
+  const t0 = Date.now(), ms = () => `${Date.now() - t0} ms`;
+  const testTopic = `${RELAY}/${TOPIC_PREFIX}test-${randomCode(10)}`;
+  const body = JSON.stringify({ f: FORMAT, at: Date.now(), by: S.name, items: S.items });
+  const tests = [
+    ['health', () => fetch(`${RELAY}/v1/health`, { cache: 'no-store' })],
+    ['read list', () => fetch(topicUrl('/json?poll=1&since=all'), { cache: 'no-store' })],
+    ['small post', () => fetch(testTopic, { method: 'POST', body: 'test' })],
+    [`list-size post (${body.length} bytes)`, () => fetch(testTopic, { method: 'POST', body })],
+  ];
+  for (const [name, run] of tests) {
+    progress(lines.concat(`${name}…`).join('\n'));
+    try {
+      const res = await Promise.race([run(), new Promise((_, no) => setTimeout(() => no(new Error('no answer in 15 s')), 15000))]);
+      const txt = await res.text().catch(() => '');
+      lines.push(`${name}: HTTP ${res.status} (${ms()})${res.ok ? '' : ' ' + txt.slice(0, 120)}`);
+    } catch (err) { lines.push(`${name}: FAILED ${err.name}: ${err.message} (${ms()})`); }
+  }
+  progress(lines.concat('live connection…').join('\n'));
+  lines.push(await new Promise((done) => {
+    let probe;
+    try { probe = new EventSource(`${testTopic}/sse`); } catch (err) { done(`live connection: FAILED ${err.message}`); return; }
+    const timer = setTimeout(() => { probe.close(); done('live connection: no answer in 10 s'); }, 10000);
+    probe.onopen = () => { clearTimeout(timer); probe.close(); done(`live connection: OK (${ms()})`); };
+    probe.onerror = () => { clearTimeout(timer); probe.close(); done(`live connection: FAILED (${ms()})`); };
+  }));
+  return lines.join('\n');
 }
 
 function openRoom(room) {
