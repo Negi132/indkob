@@ -76,7 +76,8 @@
   .panel p { margin: 6px 0 12px; color: var(--muted); font-size: 14.5px; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; }
   .row input { flex: 1; }
-  .error { color: var(--offer); font-size: 13.5px; margin: -6px 2px 12px; }
+  .error { color: var(--offer); font-size: 13px; margin: -2px 2px 8px; }
+  .linkbtn { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; }
   .toast { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%);
     background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 12px; display: flex; gap: 12px;
     align-items: center; box-shadow: 0 6px 24px rgba(0,0,0,.25); max-width: calc(100% - 28px); }
@@ -186,55 +187,79 @@ function applyRemote(payload) {
   return changed;
 }
 
-let pushTimer = null;
+/* Sync with the relay, gently. ntfy.sh limits each network to roughly one request per 5 seconds after a
+   burst of 60. Both phones on the same Wi-Fi share that budget, and once it's used up the relay's refusals
+   reach the browser as a bare "NetworkError". So: no request loops, growing waits after a failure, and the
+   live connection is reopened by us (with backoff) instead of the browser's own every-few-seconds retry. */
+let pushTimer = null, failures = 0;
+const backoff = () => Math.min(300000, 15000 * 2 ** Math.min(failures, 5));   // 15 s, 30 s, 1 min … 5 min
 function schedulePush(delay = 600) { clearTimeout(pushTimer); pushTimer = setTimeout(push, delay); }
+function syncError(err, res) {
+  failures++;
+  if (res && res.status === 429) return 'The sync service is busy (too many requests). Retrying shortly.';
+  if (res) return `The sync service answered with an error (HTTP ${res.status}). Retrying shortly.`;
+  return "Can't reach the sync service (ntfy.sh). Your changes are kept on this phone and sync when it's back.";
+}
+function syncOk() { failures = 0; S.lastSync = Date.now(); S.error = null; }
 async function push() {
   if (!S.room) return;
   if (S.busy) { schedulePush(); return; }
   S.busy = true; renderStatus();
+  let res = null;
   try {
-    const latest = await fetchLatest();            // merge first, so nobody's change is lost
-    if (latest) S.items = prune(mergeItems(S.items, latest.items));
+    if (!S.live) {                                   // live: every post already reached us, no need to re-read
+      const latest = await fetchLatest();            // merge first, so nobody's change is lost
+      if (latest) S.items = prune(mergeItems(S.items, latest.items));
+    }
     saveLocal();
     const body = JSON.stringify({ f: FORMAT, at: Date.now(), by: S.name, items: S.items });
-    const res = await fetch(topicUrl(), { method: 'POST', body });
-    if (res.status === 429) throw new Error('the relay is busy, retrying in a minute');
-    if (!res.ok) throw new Error(`relay answered HTTP ${res.status}`);
-    S.lastSync = Date.now(); S.error = null;
+    res = await fetch(topicUrl(), { method: 'POST', body });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    syncOk(); S.pending = false;
   } catch (err) {
-    S.error = `Not synced yet: ${err.message}`;
-    schedulePush(30000);
+    S.error = syncError(err, res && !res.ok ? res : null); S.pending = true;
+    schedulePush(backoff());
   } finally {
     S.busy = false; render();
   }
 }
-async function pull() {
+async function pull(force) {
   if (!S.room) return;
+  if (!force && Date.now() - S.lastSync < 20000) return;      // just synced: don't spend the relay's budget
   try {
     const latest = await fetchLatest();
-    S.lastSync = Date.now(); S.error = null;
+    syncOk();
     if (latest) {
       applyRemote(latest);
       if (Date.now() - (latest.at || 0) > REPOST_AFTER_MS && visible().length) schedulePush();
     } else if (Object.keys(S.items).length) {
       schedulePush();                                // room expired: put our copy back
     }
+    if (S.pending) schedulePush();                   // changes made while offline
   } catch (err) {
-    S.error = `Offline: ${err.message}`;
+    S.error = syncError(err);
   }
   render();
 }
-let es = null;
+let es = null, esTimer = null, esFails = 0;
 function connect() {
+  clearTimeout(esTimer);
   if (es) { es.close(); es = null; }
   if (!S.room || typeof EventSource !== 'function') return;
   es = new EventSource(topicUrl('/sse'));
-  es.onopen = () => { S.live = true; renderStatus(); };
-  es.onerror = () => { S.live = false; renderStatus(); };
+  es.onopen = () => { esFails = 0; S.live = true; renderStatus(); };
+  es.onerror = () => {
+    // close it ourselves: the browser would retry every few seconds and burn the relay's request budget
+    es.close(); es = null; S.live = false; renderStatus();
+    esFails++;
+    esTimer = setTimeout(() => { if (document.visibilityState === 'visible') { connect(); pull(); } },
+                         Math.min(300000, 5000 * 2 ** Math.min(esFails, 6)));
+  };
   es.onmessage = async (ev) => {
-    try { applyRemote(await readPost(JSON.parse(ev.data))); } catch (_) {}
+    try { applyRemote(await readPost(JSON.parse(ev.data))); S.lastSync = Date.now(); } catch (_) {}
   };
 }
+function retryNow() { failures = 0; esFails = 0; connect(); pull(true); if (S.pending) schedulePush(); }
 
 /* ---------- actions ---------- */
 function newId() { return randomCode(10); }
@@ -409,7 +434,7 @@ function render() {
       <span class="status" id="status">${statusHtml()}</span>
       <button class="iconbtn" id="menuBtn" aria-label="Settings">⚙</button>
     </header>
-    ${S.error ? `<div class="error">${esc(S.error)}</div>` : ''}
+    ${S.error ? `<div class="error">${esc(S.error)} <button class="linkbtn" id="retryBtn">Try again</button></div>` : ''}
     <form class="add" id="addForm" autocomplete="off">
       <input type="text" class="what" id="what" placeholder="Add an item…" value="${esc(draft.what)}" enterkeyhint="done">
       <input type="text" class="qty" id="qty" placeholder="Qty" value="${esc(draft.qty)}">
@@ -439,6 +464,7 @@ function render() {
   const clearBtn = document.getElementById('clearBtn');
   if (clearBtn) clearBtn.onclick = clearBought;
   document.getElementById('menuBtn').onclick = toggleMenu;
+  const retry = document.getElementById('retryBtn'); if (retry) retry.onclick = retryNow;
   if (focused === 'what' || focused === 'qty') {
     const el = document.getElementById(focused); el.focus();
     try { el.setSelectionRange(el.value.length, el.value.length); } catch (_) {}
@@ -491,6 +517,7 @@ else if (linked) { S.room = null; S.pendingRoom = linked; render(); }
 else if (saved && S.name) openRoom(saved);
 else render();
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { pull(); if (!S.live) connect(); } });
+window.addEventListener('online', () => retryNow());
 </script>
 </body>
 </html>
