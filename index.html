@@ -92,17 +92,16 @@
 <div class="wrap" id="app"></div>
 <script>
 /* Shared shopping list.
-   Like the jetlag map, phones meet in a "room" on ntfy.sh, a free public relay (no account or key).
-   Every post holds the whole list; each item carries its own timestamp, so two phones that edit at the
-   same time are merged item by item instead of overwriting each other. Removed items stay as
-   tombstones for 3 days so the removal reaches every phone.
-   ntfy.sh only keeps posts for 12 hours, so a GitHub Action in the recipe repo saves the list and
-   re-posts it every few hours; any phone that opens the page and finds the room empty re-posts its copy. */
-const RELAY = 'https://ntfy.sh';
-const TOPIC_PREFIX = 'kcal-shop-';
+   Phones meet in a "room" (a random code in the invite link) on a small Google Apps Script web app that
+   stores each room's list (source: shopping/apps-script/Code.gs in the private recipe repo). Each item
+   carries its own timestamp, and the service merges item by item, so two phones that edit at the same
+   time never overwrite each other. Removed items stay as tombstones for 3 days so the removal reaches
+   every phone. Phones check for changes every 15 seconds while the page is open.
+   (Until 30 Dec 2026 this used ntfy.sh, which stopped accepting saves from web pages.) */
+const API = window.SL_API || 'https://script.google.com/macros/s/AKfycbwKr_4bWbez88cFRmZyOrPpzwzs3zw58wFRBVPbQsNdsCBf9OLBohrchn3vYxnILNGqwA/exec';   // the web app's /exec URL (SL_API/SL_POLL_MS: test overrides)
+const POLL_MS = window.SL_POLL_MS || 15000;
 const FORMAT = 'SL1';
 const KEEP_REMOVED_MS = 3 * 24 * 3600 * 1000;
-const REPOST_AFTER_MS = 6 * 3600 * 1000;
 const ROOM_ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
 
 const store = {
@@ -124,7 +123,6 @@ function normRoom(value) {
   const code = (m ? m[1] : text).toLowerCase();
   return /^[a-z0-9]{8,40}$/.test(code) ? code : null;
 }
-const topicUrl = (path = '') => `${RELAY}/${TOPIC_PREFIX}${S.room}${path}`;
 const inviteLink = () => `${location.origin}${location.pathname}#room=${S.room}`;
 
 /* ---------- list state ---------- */
@@ -151,35 +149,21 @@ function loadLocal() {
   try { S.items = JSON.parse(store.get(`sl-items:${S.room}`) || '{}') || {}; } catch (_) { S.items = {}; }
 }
 
-/* ---------- relay ---------- */
-function parsePayload(text) {
-  try {
-    const o = JSON.parse(text);
-    if (o && o.f === FORMAT && o.items && typeof o.items === 'object') return o;
-  } catch (_) {}
-  return null;
+/* ---------- sync service ---------- */
+function parsePayload(o) {
+  if (o && o.error) throw new Error(o.error);
+  return o && o.items && typeof o.items === 'object' ? o : null;
 }
-async function readPost(post) {
-  if (!post || post.event !== 'message') return null;
-  let body = post.message;
-  if (post.attachment && post.attachment.url) {
-    const res = await fetch(post.attachment.url);
-    if (!res.ok) return null;
-    body = await res.text();
-  }
-  return parsePayload(body);
+async function api(body) {
+  const res = body
+    ? await fetch(API, { method: 'POST', body: JSON.stringify(body) })   // text/plain: no CORS preflight
+    : await fetch(`${API}?room=${encodeURIComponent(S.room)}&_=${Date.now()}`);
+  if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { res });
+  return parsePayload(await res.json());
 }
-async function fetchLatest() {
-  const res = await fetch(topicUrl('/json?poll=1&since=all'));
-  if (!res.ok) throw Object.assign(new Error(`relay answered HTTP ${res.status}`), { res });
-  const posts = (await res.text()).split('\n').filter(Boolean)
-    .map((l) => { try { return JSON.parse(l); } catch (_) { return null; } })
-    .filter((m) => m && m.event === 'message');
-  for (let i = posts.length - 1; i >= 0; i--) {
-    const p = await readPost(posts[i]);
-    if (p) return p;
-  }
-  return null;
+// does this phone hold an item (or a newer version of one) that the service doesn't?
+function hasNewer(local, remote) {
+  return Object.entries(prune(local)).some(([id, it]) => !remote[id] || (it.t || 0) > (remote[id].t || 0));
 }
 function applyRemote(payload) {
   if (!payload) return false;
@@ -190,80 +174,68 @@ function applyRemote(payload) {
   return changed;
 }
 
-/* Sync with the relay, gently. ntfy.sh limits each network to roughly one request per 5 seconds after a
-   burst of 60. Both phones on the same Wi-Fi share that budget, and once it's used up the relay's refusals
-   reach the browser as a bare "NetworkError". So: no request loops, growing waits after a failure, and the
-   live connection is reopened by us (with backoff) instead of the browser's own every-few-seconds retry. */
+/* Saving sends this phone's whole list; the service merges it and answers with the merged list.
+   After a failure we wait longer each time (15 s, 30 s, 1 min … 5 min) and keep the changes on the phone. */
 let pushTimer = null, failures = 0;
-const backoff = () => Math.min(300000, 15000 * 2 ** Math.min(failures, 5));   // 15 s, 30 s, 1 min … 5 min
-function schedulePush(delay = 600) { clearTimeout(pushTimer); pushTimer = setTimeout(push, delay); }
+const backoff = () => Math.min(300000, 15000 * 2 ** Math.min(failures, 5));
+let pushDue = 0;
+function schedulePush(delay = 600) {             // keeps the earliest planned save, so polling can't keep postponing it
+  const due = Date.now() + delay;
+  if (pushTimer && pushDue <= due) return;
+  clearTimeout(pushTimer); pushDue = due;
+  pushTimer = setTimeout(() => { pushTimer = null; push(); }, delay);
+}
 function syncError(err, res, what) {
   failures++;
   S.errDetail = `${what || 'sync'}: ${res ? `HTTP ${res.status}` : `${(err && err.name) || 'Error'}: ${(err && err.message) || err}`}`;
-  if (res && res.status === 429) return 'The sync service is busy (too many requests). Retrying shortly.';
   if (res) return `The sync service answered with an error (HTTP ${res.status}). Retrying shortly.`;
-  return "Can't reach the sync service (ntfy.sh). Your changes are kept on this phone and sync when it's back.";
+  if (err && err.name === 'Error' && !/fetch|network|load failed/i.test(err.message)) return `The sync service said: ${err.message}. Retrying shortly.`;
+  return "Can't reach the sync service. Your changes are kept on this phone and sync when it's back.";
 }
-function syncOk() { failures = 0; S.lastSync = Date.now(); S.error = null; }
+function syncOk() { failures = 0; S.lastSync = Date.now(); S.error = null; S.live = true; }
 async function push() {
   if (!S.room) return;
   if (S.busy) { schedulePush(); return; }
   S.busy = true; renderStatus();
-  let res = null;
   try {
-    if (!S.live) {                                   // live: every post already reached us, no need to re-read
-      const latest = await fetchLatest();            // merge first, so nobody's change is lost
-      if (latest) S.items = prune(mergeItems(S.items, latest.items));
-    }
     saveLocal();
-    const body = JSON.stringify({ f: FORMAT, at: Date.now(), by: S.name, items: S.items });
-    res = await fetch(topicUrl(), { method: 'POST', body });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const merged = await api({ room: S.room, by: S.name, items: S.items });
     syncOk(); S.pending = false;
+    applyRemote(merged);
   } catch (err) {
-    S.error = syncError(err, res && !res.ok ? res : null, res ? 'saving' : 'saving (no answer)'); S.pending = true;
+    S.error = syncError(err, err && err.res, 'saving'); S.pending = true; S.live = false;
     schedulePush(backoff());
   } finally {
     S.busy = false; render();
   }
 }
 async function pull(force) {
-  if (!S.room) return;
-  if (!force && Date.now() - S.lastSync < 20000) return;      // just synced: don't spend the relay's budget
+  if (!S.room || S.busy) return;
+  if (!force && Date.now() - S.lastSync < 5000) return;
   try {
-    const latest = await fetchLatest();
+    const latest = await api();
     syncOk();
-    if (latest) {
-      applyRemote(latest);
-      if (Date.now() - (latest.at || 0) > REPOST_AFTER_MS && visible().length) schedulePush();
-    } else if (Object.keys(S.items).length) {
-      schedulePush();                                // room expired: put our copy back
-    }
-    if (S.pending) schedulePush();                   // changes made while offline
+    applyRemote(latest);
+    // this phone has something the service lacks (made offline, or the list is new): save it
+    if (S.pending || hasNewer(S.items, latest.items)) schedulePush();
   } catch (err) {
-    S.error = syncError(err, err && err.res, 'reading the list');
+    S.error = syncError(err, err && err.res, 'reading the list'); S.live = false;
   }
   render();
 }
-let es = null, esTimer = null, esFails = 0;
+// "live" = checking for changes every 15 s while the page is on screen; slower after failures
+let pollTimer = null;
 function connect() {
-  clearTimeout(esTimer);
-  if (es) { es.close(); es = null; }
-  if (!S.room || typeof EventSource !== 'function') return;
-  es = new EventSource(topicUrl('/sse'));
-  es.onopen = () => { esFails = 0; S.live = true; renderStatus(); };
-  es.onerror = () => {
-    // close it ourselves: the browser would retry every few seconds and burn the relay's request budget
-    es.close(); es = null; S.live = false; renderStatus();
-    esFails++;
-    esTimer = setTimeout(() => { if (document.visibilityState === 'visible') { connect(); pull(); } },
-                         Math.min(300000, 5000 * 2 ** Math.min(esFails, 6)));
+  clearTimeout(pollTimer);
+  if (!S.room) return;
+  const tick = async () => {
+    if (document.visibilityState === 'visible') await pull(true);
+    pollTimer = setTimeout(tick, failures ? backoff() : POLL_MS);
   };
-  es.onmessage = async (ev) => {
-    try { applyRemote(await readPost(JSON.parse(ev.data))); S.lastSync = Date.now(); } catch (_) {}
-  };
+  pollTimer = setTimeout(tick, POLL_MS);
 }
-function retryNow() { failures = 0; esFails = 0; connect(); pull(true); if (S.pending) schedulePush(); }
+function disconnect() { clearTimeout(pollTimer); S.live = false; }
+function retryNow() { failures = 0; pull(true); if (S.pending) schedulePush(); connect(); }
 
 /* ---------- actions ---------- */
 function newId() { return randomCode(10); }
@@ -510,41 +482,31 @@ function toggleMenu() {
   };
   document.getElementById('leaveBtn').onclick = () => {
     if (!confirm('Leave this list on this phone? The list itself is kept for everyone else.')) return;
-    store.set('sl-room', null); S.room = null; if (es) es.close();
+    store.set('sl-room', null); S.room = null; disconnect();
     history.replaceState(null, '', location.pathname); render();
   };
 }
 
 /* Connection test (⚙ → Test connection): tries each kind of request the list makes, so a failure on one
-   phone can be pinned down from a screenshot. Writes only to a throwaway test topic, never to the list. */
+   phone can be pinned down from a screenshot. The save test uses the service's test mode and stores nothing. */
 async function diagnose(progress) {
   const lines = [`Page: ${location.host}${location.pathname}  room: ${S.room ? S.room.slice(0, 4) + '…' + S.room.length : 'none'}`,
+    `Service: ${API.replace(/\/s\/(.{6}).*\/exec/, '/s/$1…/exec')}`,
     `Browser: ${navigator.userAgent}`, `Online: ${navigator.onLine}  live: ${S.live}  last error: ${S.errDetail || 'none'}`];
   const t0 = Date.now(), ms = () => `${Date.now() - t0} ms`;
-  const testTopic = `${RELAY}/${TOPIC_PREFIX}test-${randomCode(10)}`;
-  const body = JSON.stringify({ f: FORMAT, at: Date.now(), by: S.name, items: S.items });
   const tests = [
-    ['health', () => fetch(`${RELAY}/v1/health`, { cache: 'no-store' })],
-    ['read list', () => fetch(topicUrl('/json?poll=1&since=all'), { cache: 'no-store' })],
-    ['small post', () => fetch(testTopic, { method: 'POST', body: 'test' })],
-    [`list-size post (${body.length} bytes)`, () => fetch(testTopic, { method: 'POST', body })],
+    ['read list', () => fetch(`${API}?room=${encodeURIComponent(S.room || 'testtesttest')}&_=${Date.now()}`)],
+    ['save test', () => fetch(API, { method: 'POST', body: JSON.stringify({ test: true }) })],
   ];
   for (const [name, run] of tests) {
     progress(lines.concat(`${name}…`).join('\n'));
     try {
-      const res = await Promise.race([run(), new Promise((_, no) => setTimeout(() => no(new Error('no answer in 15 s')), 15000))]);
+      const res = await Promise.race([run(), new Promise((_, no) => setTimeout(() => no(new Error('no answer in 20 s')), 20000))]);
       const txt = await res.text().catch(() => '');
-      lines.push(`${name}: HTTP ${res.status} (${ms()})${res.ok ? '' : ' ' + txt.slice(0, 120)}`);
+      const err = (() => { try { return JSON.parse(txt).error; } catch (_) { return 'answer is not JSON'; } })();
+      lines.push(`${name}: HTTP ${res.status} (${ms()})${err ? ' error: ' + String(err).slice(0, 120) : ' OK'}`);
     } catch (err) { lines.push(`${name}: FAILED ${err.name}: ${err.message} (${ms()})`); }
   }
-  progress(lines.concat('live connection…').join('\n'));
-  lines.push(await new Promise((done) => {
-    let probe;
-    try { probe = new EventSource(`${testTopic}/sse`); } catch (err) { done(`live connection: FAILED ${err.message}`); return; }
-    const timer = setTimeout(() => { probe.close(); done('live connection: no answer in 10 s'); }, 10000);
-    probe.onopen = () => { clearTimeout(timer); probe.close(); done(`live connection: OK (${ms()})`); };
-    probe.onerror = () => { clearTimeout(timer); probe.close(); done(`live connection: FAILED (${ms()})`); };
-  }));
   return lines.join('\n');
 }
 
@@ -564,7 +526,7 @@ if (linked && S.name) openRoom(linked);
 else if (linked) { S.room = null; S.pendingRoom = linked; render(); }
 else if (saved && S.name) openRoom(saved);
 else render();
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { pull(); if (!S.live) connect(); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pull(!!S.error); });
 window.addEventListener('online', () => retryNow());
 </script>
 </body>
